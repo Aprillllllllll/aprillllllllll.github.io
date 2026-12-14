@@ -1,0 +1,121 @@
+export const tr={
+name:['唐晨月','Chenyue Tang','Chenyue Tang'],
+job:['影石 Insta360 · 感知嵌入式算法工程师','Embedded Perception Engineer · Insta360','Embedded Perception · Insta360'],
+uni:['浙江大学 · 人工智能方向硕士','Zhejiang University · Master’s in Electronic Information, AI track','Universität Zhejiang · Master in Elektronischer Information, Schwerpunkt KI'],
+trajectory:['反问题研究 → 影石无人机感知工程师','Inverse problems → Drone perception at Insta360','Inverse Probleme → Drohnenwahrnehmung bei Insta360'],
+ ongoing:['下一站，待续…','More to come…','Fortsetzung folgt…'],
+ cv:['履历','Profile','Profil'],map:['全图','Map','Karte'],hero:['贝叶斯','Bayes','Bayes'],play:['跟贝叶斯出发','Walk with Bayes','Mit Bayes losgehen'],walk:['继续探索','Explore','Erkunden'],here:['查看本站','Read story','Zur Station'],
+tip:['点岛上的站牌，或用方向键跟着贝叶斯走','Pick an island or walk with the arrow keys','Insel wählen oder mit Pfeiltasten laufen'],
+touch:['点岛屿出发，拖动摇杆散步','Tap an island or move with the joystick','Insel antippen oder Joystick nutzen'],
+progress:['已收集的星星','Stars collected','Gesammelte Sterne'],
+look:['跟随贝叶斯','Follow Bayes','Bayes folgen'],zoomIn:['放大','Zoom in','Vergrößern'],zoomOut:['缩小','Zoom out','Verkleinern'],
+next:['下一站','Next stop','Weiter'],prev:['上一站','Previous stop','Zurück'],all:['足迹','Journey','Stationen'],
+close:['关闭','Close','Schließen'],view:['画风','Look','Stil'],px:['像素','Pixel','Pixel'],iso:['立体','3D','3D'],
+lab:['试试图像重建','Reconstruct an image','Bild rekonstruieren'],info:['操作指南','Controls','Steuerung'],
+infoText:['点站名，贝叶斯会沿桥跑过去。也可以点草地，或用方向键和 WASD 自己走。走近发光的星星，就能点亮这段经历。点贝叶斯，看看他的反应。','Pick a label to travel by bridge. Click on grass or use the arrow keys or WASD to walk. Approach a star to discover a chapter. Tap Bayes to say hello.','Wähle eine Station, um über die Brücken dorthin zu laufen. Klicke auf die Wiese oder nutze Pfeiltasten oder WASD. Sammle die Sterne und tippe Bayes an, um ihn zu begrüßen.'],
+bio:['我从统计学出发，研究过怎样从有限的观测中还原温度、图像和无线信道。现在，我在影石做嵌入式感知算法。','I started in statistics and studied how to recover temperatures, images and wireless channels from limited observations. Today I work on embedded perception algorithms at Insta360.','Von der Statistik kam ich zur Rekonstruktion von Temperaturen, Bildern und Funkkanälen aus wenigen Messungen. Heute entwickle ich bei Insta360 Wahrnehmungsalgorithmen für eingebettete Systeme.'],
+skills:['技术','Skills','Kenntnisse'],edu:['教育与工作','Education & work','Studium & Beruf'],
+research:['研究','Research','Forschung'],honor:['荣誉','Awards','Auszeichnungen'],
+honors:['中南大学优秀毕业论文 · 美国大学生数学建模竞赛 Meritorious Winner · 全国大学生统计建模国家级三等奖','Outstanding thesis at Central South University · MCM Meritorious Winner · National third prize in statistical modeling','Ausgezeichnete Abschlussarbeit an der Central South University · MCM Meritorious Winner · Nationaler dritter Preis in statistischer Modellierung'],
+fun:['贝叶斯是我的毛绒小狗。我的研究里有贝叶斯，桌上也有一只。','Bayes is my plush dog. There’s a Bayes in my research and one on my desk.','Bayes ist mein Plüschhund. Bayes begegnet mir in meiner Forschung und sitzt auch auf meinem Schreibtisch.'],
+now:['至今','present','heute'],end:['五座岛都点亮了，下一段还在写。','Five islands explored. The story continues.','Fünf Inseln entdeckt. Die Reise geht weiter.'],
+fft:['保留更多频率，看看是谁。','Add frequencies to see who’s there.','Füge Frequenzen hinzu. Wer ist da?'],
+coef:['频率系数','Coefficients','Koeffizienten'],again:['再来一次','Again','Nochmal'],
+finished:['是贝叶斯！','It’s Bayes!','Das ist Bayes!'],
+ftNote:['傅里叶低通重建演示。拖动滑杆，逐步保留更高频的细节。','A Fourier low-pass demo. Move the slider to retain higher frequencies and recover detail.','Eine Fourier-Tiefpassdemo. Bewege den Regler, um höhere Frequenzen und mehr Details zu erhalten.'],
+read:['阅读经历','Read chapter','Kapitel lesen'],island:['晨月与贝叶斯的旅程','Chenyue & Bayes','Chenyue & Bayes'],
+go:['前往这里','Go here','Hierhin'],back:['回到小岛','Back to the islands','Zu den Inseln'],
+move:['移动旅行者','Move traveller','Figur bewegen'],hop:['和贝叶斯打招呼','Say hi to Bayes','Bayes begrüßen'],motion:['减少动态','Reduce motion','Weniger Bewegung'],
+nosupport:['当前浏览器无法显示 3D，可以直接浏览这段旅程。','3D is unavailable. Explore the journey below.','3D ist nicht verfügbar. Hier sind alle Stationen.']
+}
+export const locations=[
+{date:'2019.09 – 2023.06',year:'2019',pos:[-13,5.65],label:['中南大学','CSU','CSU'],
+title:['中南大学 · 统计学本科','Central South University · Statistics','Central South University · Statistik'],
+project:["红外温度重构与图像融合","Infrared temperature reconstruction and image fusion","Temperaturrekonstruktion und Bildfusion"],
+points:[["作为**课题负责人**，提出贝叶斯温度重构算法 **IIRM-JMAP**。","Led the project and developed **IIRM-JMAP** for Bayesian temperature reconstruction.","Als **Projektleiterin** entwickelte ich **IIRM-JMAP** zur bayesschen Temperaturrekonstruktion."],["黑体实验平均误差 **0.053 ℃**，获**中南大学优秀毕业论文**。","Mean error of **0.053 °C** in blackbody tests. Received the university’s **Outstanding Thesis Award**.","Mittlerer Fehler im Schwarzkörperexperiment **0,053 °C**. Die Universität zeichnete meine **Bachelorarbeit** aus."]],
+tags:'R · Python · Bayesian Inference'},
+{date:'2023.09 – 2026.06',year:'2023',pos:[0,0],label:['浙江大学','ZJU','ZJU'],
+title:['浙江大学 · 电子信息硕士','Zhejiang University · Master’s studies','Universität Zhejiang · Masterstudium'],
+project:["单曝光压缩成像","Snapshot compressive imaging","Bildrekonstruktion aus einer Einzelaufnahme"],
+points:[["在**先验信息有限**的条件下，用**变分贝叶斯方法**从一次压缩曝光中重建医学图像。","Used **variational Bayes** to reconstruct medical images from one compressed exposure with **limited prior information**.","Mit **Variationsbayes-Verfahren** rekonstruierte ich medizinische Bilder aus einer komprimierten Einzelaufnahme bei **wenig Vorwissen**."]],
+tags:'2023.09 – 2024.02 · Variational Bayes · SCI'},
+{date:'2024.03 – 2024.10',year:'2024',pos:[-13,-5.65],label:['慕尼黑工业大学','TUM','TUM'],
+title:['慕尼黑工业大学 · CIT 学院硕士交换','Technical University of Munich · CIT exchange','Technische Universität München · Austausch an der CIT'],
+project:["神经解码与认知研讨课","Neural decoding and cognition seminar","Seminar zu neuronaler Dekodierung und Kognition"],
+points:[["浙大硕士期间赴 **TUM School of Computation, Information and Technology (CIT)** 交换。","Exchange at the **TUM School of Computation, Information and Technology (CIT)** during my master’s at Zhejiang University.","Austausch an der **TUM School of Computation, Information and Technology (CIT)** während meines Masterstudiums in Zhejiang."],["研讨**机器学习**如何辅助诊断神经退行性疾病。","Explored **machine learning** for diagnosing neurodegenerative diseases.","Seminar über **maschinelles Lernen** zur Diagnose neurodegenerativer Erkrankungen."]],
+tags:'Machine Learning · Neural Decoding'},
+{date:'2024.10 – 2025.04',year:'2024',returnTo:1,label:['回到浙大','Back to ZJU','Zurück zur ZJU'],
+title:['浙江大学 · 无线通信研究','Zhejiang University · Wireless communications','Universität Zhejiang · Funkkommunikation'],
+project:["设备活跃检测与信道估计","Device activity detection and channel estimation","Aktivitätserkennung und Kanalschätzung"],
+points:[["用**基于分数的生成模型**联合检测活跃设备并估计无线信道。","Used **score-based generative models** to detect active devices and estimate their channels jointly.","Mit **Score-basierten generativen Modellen** ermittelte ich gleichzeitig aktive Geräte und ihre Funkkanäle."],["以**第一作者**发表大规模 MIMO 研究论文。","Published the massive MIMO study as **first author**.","Veröffentlichung der Massive-MIMO-Studie als **Erstautorin**."]],
+tags:'PyTorch · Massive MIMO',paper:'Device Activity Detection and Channel Estimation using Score-Based Generative Models in Massive MIMO'},
+{date:'2025.07 – 2025.09',year:'2025',pos:[13,5.65],label:['华为实习','Huawei','Huawei'],
+title:['华为 · AI 工程师实习','Huawei · AI engineering internship','Huawei · Praktikum im KI-Engineering'],
+project:["电信云平台开发与测试","Telecom cloud development and testing","Entwicklung und Tests für die Telekommunikationscloud"],
+points:[["参与 **FusionSphere** 二次授权功能开发和 **iBMA** 插件升级。","Contributed to secondary authorization in **FusionSphere** and upgrades to the **iBMA** plug-in.","Mitarbeit an der zusätzlichen Autorisierung in **FusionSphere** und am Upgrade des **iBMA**-Plug-ins."],["负责**端到端界面测试**、接口整理与问题跟进。","Handled **end-to-end UI testing**, API documentation and issue tracking.","Verantwortlich für **End-to-End-Tests** der Oberfläche, API-Dokumentation und Fehlerverfolgung."]],
+tags:'IaaS · FusionSphere · CodeCheck'},
+{date:'2026.07',year:'2026',pos:[13,-5.65],label:['影石 Insta360','Insta360','Insta360'],
+title:['影石 Insta360 · 感知嵌入式算法工程师','Insta360 · Embedded Perception Engineer','Insta360 · Embedded-Entwicklerin für Wahrnehmungsalgorithmen'],
+
+project:["嵌入式感知工程与 AI 基础设施","Embedded perception and AI infrastructure","Embedded Perception und KI-Infrastruktur"],
+points:[
+["**多机型工程管理**　协调两款无人机的感知工程迁移与平台适配。","**Multi-model engineering** · Managing perception software migration and platform integration for two drone models.","**Projektkoordination** · Migration und Plattformanpassung der Wahrnehmungssoftware für zwei Drohnenmodelle."],
+["**NVIDIA OrinX 平台工程**　打通感知模型从编译、部署到实机验证的流程。","**NVIDIA OrinX** · Established a build, deployment and hardware validation workflow for perception models.","**NVIDIA OrinX** · Aufbau eines Ablaufs für Build, Deployment und Tests auf dem Gerät."],
+["**AI 基础设施**　部署强化学习模型，完善 TensorRT 动态输入支持，相关修复已合入主线。","**AI infrastructure** · Deployed reinforcement learning models and landed TensorRT dynamic-shape fixes upstream.","**KI-Infrastruktur** · RL-Modelle bereitgestellt und TensorRT-Korrekturen für dynamische Eingaben in den Hauptzweig integriert."],
+["**感知仿真与图像处理**　通过仿真和回放跨平台验证深度估计。完成相机标定数据处理的 GPU 优化和实机验证。","**Simulation and imaging** · Validated depth estimation across platforms using simulation and replay. Optimized calibration processing on GPU and verified it on hardware.","**Simulation und Bildverarbeitung** · Tiefenschätzung mit Simulation und Replay plattformübergreifend geprüft. Kalibrierdaten auf der GPU verarbeitet und am Gerät validiert."]],
+tags:'C++ · Linux · ONNX · TensorRT · CUDA · MNN'}]
+
+export const guide=[
+['我的名字，就是这段研究里的一个线索。','My name is a clue to the method she used.','Mein Name verrät etwas über ihre Methode.'],
+['在这儿，拖动滑杆就能把我找回来。','Move the slider here to bring me back into focus.','Mit dem Regler kannst du mich hier wieder scharfstellen.'],
+['交换是读研途中的一站。秋天我们回浙大。','A semester abroad. Next, back to ZJU in autumn.','Ein Auslandssemester. Im Herbst geht es zurück nach Zhejiang.'],
+['从温度到图像再到信道，猜猜哪一步最相似？','Temperature, images, channels. What connects them?','Temperatur, Bilder, Funkkanäle. Was verbindet sie?'],
+['代码写完了。现在，怎么验证它？','The code is written. How do we test it?','Der Code steht. Wie prüfen wir ihn?'],
+['试着把我的照片放进正方形，别把耳朵挤短啦。','Fit my photo into a square without squashing my ears.','Passe mein Foto in ein Quadrat ein, ohne meine Ohren zu stauchen.']
+]
+Object.assign(tr,{
+ task:['试试模型输入适配','Try input resizing','Eingabe anpassen'],
+ fit:['保留比例，补边','Fit and pad','Einpassen mit Rand'],
+ stretch:['拉伸填满','Stretch','Strecken'],
+ cut:['居中裁剪','Center crop','Mittig zuschneiden'],
+ question:['模型需要正方形输入。怎样保留整张画面，又不改变比例？','The model expects a square. Can you keep the whole picture and its proportions?','Das Modell erwartet ein Quadrat. Wie bleiben Bildinhalt und Proportionen erhalten?'],
+ sample:['独立演示 · 图像预处理','Illustration · Image preprocessing','Beispiel · Bildvorverarbeitung'],
+ cropped:['比例保住了，但画面两边的星星被裁掉了。','The proportions are intact, but the stars on the sides are gone.','Die Proportionen stimmen, aber die Sterne am Rand fehlen.'],
+ squeezed:['画面完整，可贝叶斯被压窄了。','Nothing is missing, but Bayes looks too narrow.','Das Bild ist vollständig, doch Bayes ist zu schmal.'],
+ solved:['两颗星都在，耳朵也没变形。补边保留了画面和比例。','Both stars are visible and Bayes looks right. Padding preserves the frame and aspect ratio.','Beide Sterne sind da, die Ohren stimmen. Der Rand erhält das Bild und das Seitenverhältnis.'],
+ begin:['从校园出发','Start on campus','Am Campus starten'],newStop:['下一站','Next','Weiter'],
+ finalNote:['路还在往前延伸。','There’s more road ahead.','Die Reise geht weiter.'],
+ more:['继续散步','Keep walking','Weitergehen'],
+ caption:['统计学 · 反问题 · 嵌入式感知','Statistics · Inverse problems · Embedded perception','Statistik · Inverse Probleme · Embedded Perception'],
+ cvhead:['影石 Insta360 · 嵌入式感知','Embedded perception · Insta360','Embedded Perception · Insta360'],
+ quickuni:['浙江大学硕士 · 人工智能','Zhejiang University · MSc, AI track','Universität Zhejiang · Master, KI'],
+ onRoute:['跟上贝叶斯，点下方按钮可直接阅读','Follow Bayes, or tap below to read now','Folge Bayes oder tippe unten zum Lesen'],
+ finishedTour:['星星集齐啦！','All stars collected!','Alle Sterne gesammelt!'],
+ mainwork:['多机型工程管理 · NVIDIA OrinX · AI 基础设施 · 感知仿真与图像处理','Multi-model engineering · NVIDIA OrinX · AI infrastructure · Simulation and imaging','Projektkoordination · NVIDIA OrinX · KI-Infrastruktur · Simulation und Bildverarbeitung'],
+ nameShort:['唐晨月','Chenyue Tang','Chenyue Tang']
+})
+
+Object.assign(tr,{
+ tapLabel:['点站牌，跟贝叶斯一起过桥','Tap a sign to follow Bayes','Tippe auf ein Schild und folge Bayes'],
+ publication:['共同第一作者（署名第一）','Co-first author (listed first)','Geteilte Erstautorschaft (erstgenannt)']
+})
+
+// Six chronological chapters, five physical places. The return is part of the same degree.
+export const siteOf = chapter => locations[chapter].returnTo ?? chapter
+export const places = locations.map((item,i)=>i).filter(i=>siteOf(i)===i)
+export const lanes = [
+  [0,1, [[-8.95,6.46],[-3.92,2.22]]],
+  [1,2, [[-3.96,.79],[-9.04,-3.74]]],
+  [1,4, [[3.99,2.20],[8.98,6.55]]],
+  [4,5, [[13,2.32],[13,-2.32]]]
+]
+Object.assign(tr,{
+  imaging:['入学 · 医学成像','Medical imaging','Bildgebung'],
+  wireless:['返校 · 无线通信','Wireless research','Funktechnik'],
+  exchange:['慕尼黑交换','Munich exchange','Austausch'],
+  subjects:['医学成像与无线通信','Medical imaging and wireless communications','Medizinische Bildgebung und Funktechnik'],
+  returnTrip:['回到浙江大学','Return to Zhejiang University','Zurück zur Universität Zhejiang'],
+  aircraft:['影翎 Antigravity · 全景无人机','Antigravity · 360° drone','Antigravity · 360°-Drohne'],
+  products:['影石全景相机','Insta360 camera','Insta360-Kamera'],
+  campus:['浙江大学 · 硕士期间','Master’s at Zhejiang University','Master an der Universität Zhejiang']
+})
