@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "esbuild": "^0.25.2",
+    "suncalc": "2.1.4",
+    "three": "^0.170.0"
+  },
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node --test tests/check.mjs"
+  },
+  "type": "module",
+  "name": "tangram.me"
+}
