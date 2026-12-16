@@ -46,7 +46,9 @@ export function makeWorld(canvas){
  ${skyDeclarations}
  void main(){
  vec2 p=at.xz;float v=sin(p.x*.12+p.y*.15)+.4*cos(p.y*.36-p.x*.1);
- vec3 c=mix(vec3(.33,.39,.32),vec3(.58,.64,.47),.58+.245*v);
+ float shelf=1.-smoothstep(14.,60.,length(p));
+ float glint=.5+.5*sin(p.x*.046+p.y*.031+tm*.08);
+ vec3 c=mix(vec3(.17,.37,.56),vec3(.46,.70,.73),.12+.70*shelf+.045*glint+.018*v);
  vec2 q=p*vec2(.77,3.3);q.x+=sin(q.y*.21+tm*.57)*.32;q.y+=sin(p.x*.4+tm*.48)*.18;
  vec2 k=floor(q);float f=hash(k);vec2 a=abs(fract(q)-.5);
  c+=.13*max(0.,sin(f*45.+tm*.9))*step(.87,f)*(1.-smoothstep(.3,.33,a.x))*(1.-smoothstep(.10,.23,a.y));
@@ -398,7 +400,7 @@ export function makeWorld(canvas){
    led.material.emissive.setHex(0x79efff)
    return led
  }
- const pupils=[faceLed(-.174,.035,.074),faceLed(.174,.035,.074)]
+ const pupilRadius=.074,pupils=[faceLed(-.174,.035,pupilRadius),faceLed(.174,.035,pupilRadius)]
  const smile=Array.from({length:11},(_,i)=>faceLed((i-5)*.03,-.17,.031))
  for(const side of [-1,1]){
    drum(helmet,side*.534,0,0,.207,.207,.118,0x426578,16).rotation.z=pi/2
@@ -548,7 +550,7 @@ export function makeWorld(canvas){
  const wink=robotAction===1?reaction:0,surprised=robotAction===2?reaction:0,curious=robotAction===3?reaction:0
  pupils.forEach((eye,i)=>{
    const normalY=blink?.014:.093-.037*walk+.02*joy
-   eye.scale.x=1+surprised*.42
+   eye.scale.x=pupilRadius*(1+surprised*.42)
    eye.scale.y=normalY*(1-(i===0?wink:0))+.012*(i===0?wink:0)+surprised*.055
    eye.position.x=(i?1:-1)*.174+curious*.042
    eye.rotation.z=(i?1:-1)*walk*.35

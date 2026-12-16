@@ -2,7 +2,7 @@ export const tr={
 name:['唐晨月','Chenyue Tang','Chenyue Tang'],
 job:['影石 Insta360 · 感知嵌入式算法工程师','Embedded Perception Engineer · Insta360','Embedded Perception · Insta360'],
 uni:['浙江大学 · 电子信息硕士（人工智能方向）','Zhejiang University · Master’s in Electronic Information (AI track)','Universität Zhejiang · Master in Elektronischer Information (Schwerpunkt KI)'],
-trajectory:['我在中南大学研究贝叶斯温度重建，现在在影石做无人机端侧感知。','I studied Bayesian temperature reconstruction at Central South; now I work on embedded drone perception at Insta360.','An der Central South University forschte ich an bayesscher Temperaturrekonstruktion; heute arbeite ich bei Insta360 an eingebetteter Drohnenwahrnehmung.'],
+trajectory:['我在中南大学研究反问题，现在在影石做无人机端侧感知。','I studied inverse problems at Central South; now I work on embedded drone perception at Insta360.','An der Central South University forschte ich zu inversen Problemen; heute arbeite ich bei Insta360 an eingebetteter Drohnenwahrnehmung.'],
  ongoing:['下一站，待续…','More to come…','Fortsetzung folgt…'],
  cv:['履历','Profile','Profil'],map:['全图','Map','Karte'],hero:['贝叶斯','Bayes','Bayes'],play:['跟贝叶斯出发','Walk with Bayes','Mit Bayes losgehen'],walk:['继续探索','Explore','Erkunden'],here:['查看本站','Read story','Zur Station'],
 tip:['点岛上的站牌，或用方向键跟着贝叶斯走','Pick an island or walk with the arrow keys','Insel wählen oder mit Pfeiltasten laufen'],
@@ -98,7 +98,7 @@ Object.assign(tr,{
  quickuni:['浙江大学 · 电子信息硕士（人工智能方向）','Zhejiang University · Master’s in Electronic Information (AI track)','Universität Zhejiang · Master in Elektronischer Information (Schwerpunkt KI)'],
  onRoute:['跟上贝叶斯，点下方按钮可直接阅读','Follow Bayes, or tap below to read now','Folge Bayes oder tippe unten zum Lesen'],
  finishedTour:['星星集齐啦！','All stars collected!','Alle Sterne gesammelt!'],
- mainwork:['读研时研究贝叶斯温度重建与医学图像重建，现在在影石做无人机端侧感知。','During my master’s, I worked on Bayesian temperature and medical image reconstruction. Now I work on embedded drone perception at Insta360.','Im Masterstudium arbeitete ich an bayesscher Temperatur- und medizinischer Bildrekonstruktion. Heute arbeite ich bei Insta360 an eingebetteter Drohnenwahrnehmung.'],
+ mainwork:['读研时研究反问题，现在在影石做无人机端侧感知。','I studied inverse problems during my master’s. Now I work on embedded drone perception at Insta360.','Im Masterstudium forschte ich zu inversen Problemen. Jetzt arbeite ich bei Insta360 an eingebetteter Drohnenwahrnehmung.'],
  relatedWorkLabel:['其他工作内容','Other work','Weitere Arbeitsbereiche'],
  projectPeriod:['项目周期','Project period','Projektzeitraum'],
  nameShort:['唐晨月','Chenyue Tang','Chenyue Tang']
