@@ -37,6 +37,7 @@ const pos=a=>[a.x,a.z],delta=(a,b)=>[b[0]-a[0],b[1]-a[1]]
 let target=-1,here=-1,plan=[],leading=[],follow=false,pixel=false,zoom=1,walked=false
 let W=0,H=0,heading=.21,elevation=.752,frameSpan=0,cx=0,cz=0,headingNow=.21
 let uiTime=0,tm=0,petTime=-4,notifyTimer,joy=[0,0],screen='',index=0,dirty=true
+let robotAction=-1,robotReactAt=-Infinity,robotResetTimer
 const nodes=[],links=[]
 function node(pt){nodes.push(pt);links.push([]);return nodes.length-1}
 function link(a,b){links[a].push(b);links[b].push(a)}
@@ -223,9 +224,9 @@ function show(mode,i=0){
  const project=()=>'<h3 class="project">'+item.project[lang]+'</h3>'+(item.projectPeriod?'<div class="projectPeriod"><span>'+t('projectPeriod')+'</span> · '+item.projectPeriod+'</div>':'')+(
     i===5?'<ol class="workRoute">'+item.points.map(row=>'<li>'+formatPoint(row)+'</li>').join('')+'</ol>':
     '<ul class="projectPoints">'+item.points.map(row=>'<li>'+formatPoint(row)+'</li>').join('')+'</ul>')+
-    (item.independent?'<section class="workExtensions"><h4>'+t('independentWork')+'</h4>'+item.independent.map(row=>'<p>'+formatPoint(row)+'</p>').join('')+'</section>':'')+
+    (item.relatedWork?'<section class="workExtensions"><h4>'+t('relatedWorkLabel')+'</h4>'+item.relatedWork.map(row=>'<p>'+formatPoint(row)+'</p>').join('')+'</section>':'')+
     (item.paper?'<details class="citation"><summary>'+t('publication')+'</summary><p class="paper">'+item.paper+'</p></details>':'')
- if(mode==='profile')details.innerHTML='<div class="date">'+t('name')+'</div>'+h(t('job'))+para(t('uni'))+'<div class="sub">'+t('mainwork')+'</div>'+para(t('bio'))+tags('C++ · Linux · ONNX · TensorRT · CUDA · MNN · Python · PyTorch · R',t('techStack'))+list([5,1])+'<h3>'+t('publication')+'</h3>'+para('<a style="color:inherit" href="https://doi.org/10.12142/ZTECOM.202501007">'+loc[3].paper+' ↗</a>')+para('<a style="color:inherit" href="https://github.com/aprillllllllll/aprillllllllll.github.io">GitHub ↗</a>')+'<h3>'+t('honor')+'</h3>'+para(t('honors'))
+ if(mode==='profile')details.innerHTML='<div class="date">'+t('name')+'</div>'+h(t('job'))+para(t('uni'))+'<div class="sub">'+t('mainwork')+'</div>'+para(t('bio'))+tags('C++ · Linux · ONNX · TensorRT · CUDA · MNN · Python · PyTorch · R',t('techStack'))+'<h3>'+t('edu')+'</h3>'+list([0,1,2,3,4,5])+'<h3>'+t('publication')+'</h3>'+para('<a style="color:inherit" href="https://doi.org/10.12142/ZTECOM.202501007">'+loc[3].paper+' ↗</a>')+para('<a style="color:inherit" href="https://github.com/aprillllllllll/aprillllllllll.github.io">GitHub ↗</a>')+'<h3>'+t('honor')+'</h3>'+para(t('honors'))
  if(mode==='list')details.innerHTML='<div class="date">2019 — '+t('now')+'</div>'+h(t('all'))+list(places)+para(t('ongoing'))
  if(mode==='moon'){
    moonPanel(details,t)
@@ -351,6 +352,7 @@ canvas.onpointerup=e=>{
  if(!world)return
  const pt=[e.clientX,e.clientY]
  if(dist(world.project(d.x,d.z,follow?1.04:1.3),pt)<(follow?40:23)){petTime=uiTime;flash('♥  '+t('hero')+' · '+(here===-1?t('fun'):guide[here][lang]));return}
+ if(dist(world.project(p.x,p.z,1.9),pt)<Math.max(follow?38:22,W/Math.max(frameSpan,1)*.82)){robotAction=(robotAction+1)%5;robotReactAt=uiTime;dirty=true;clearTimeout(robotResetTimer);if(low)robotResetTimer=setTimeout(()=>{robotAction=-1;robotReactAt=-Infinity;dirty=true},1550);return}
  const dish=world.project(2.14,-.06,1.15)
  if(dist(dish,pt)<Math.max(15,W/frameSpan*1.08)){
    if(here===1||here===3){here=3;stop();refresh();show('story',3)}
@@ -439,7 +441,8 @@ function render(dt){
  world.setCamera(cx,cz,frameSpan,headingNow,elevation)
  const jump=low?0:Math.sin(Math.PI*Math.min(1,(uiTime-petTime)/.75))
  const scale=1+Math.max(0,Math.min(.27,(frameSpan-20)/53))
- world.draw(tm,dt,p,d,seen,jump,low,scale)
+ const reaction=low?Number(robotAction>=0&&uiTime-robotReactAt<1.55):Math.max(0,1-(uiTime-robotReactAt)/1.55)
+ world.draw(tm,dt,p,d,seen,jump,low,scale,robotAction,reaction)
  pins.forEach((el,i)=>{
  if(!el)return
  const current=here>=0&&siteOf(here)===i

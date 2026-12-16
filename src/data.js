@@ -1,8 +1,8 @@
 export const tr={
 name:['唐晨月','Chenyue Tang','Chenyue Tang'],
 job:['影石 Insta360 · 感知嵌入式算法工程师','Embedded Perception Engineer · Insta360','Embedded Perception · Insta360'],
-uni:['浙江大学 · 人工智能方向硕士','Zhejiang University · Master’s in Electronic Information, AI track','Universität Zhejiang · Master in Elektronischer Information, Schwerpunkt KI'],
-trajectory:['反问题研究 → 影石无人机感知工程师','Inverse problems → Drone perception at Insta360','Inverse Probleme → Drohnenwahrnehmung bei Insta360'],
+uni:['浙江大学 · 电子信息硕士（人工智能方向）','Zhejiang University · Master’s in Electronic Information (AI track)','Universität Zhejiang · Master in Elektronischer Information (Schwerpunkt KI)'],
+trajectory:['我在中南大学研究贝叶斯温度重建，现在在影石做无人机端侧感知。','I studied Bayesian temperature reconstruction at Central South; now I work on embedded drone perception at Insta360.','An der Central South University forschte ich an bayesscher Temperaturrekonstruktion; heute arbeite ich bei Insta360 an eingebetteter Drohnenwahrnehmung.'],
  ongoing:['下一站，待续…','More to come…','Fortsetzung folgt…'],
  cv:['履历','Profile','Profil'],map:['全图','Map','Karte'],hero:['贝叶斯','Bayes','Bayes'],play:['跟贝叶斯出发','Walk with Bayes','Mit Bayes losgehen'],walk:['继续探索','Explore','Erkunden'],here:['查看本站','Read story','Zur Station'],
 tip:['点岛上的站牌，或用方向键跟着贝叶斯走','Pick an island or walk with the arrow keys','Insel wählen oder mit Pfeiltasten laufen'],
@@ -12,7 +12,7 @@ look:['跟随贝叶斯','Follow Bayes','Bayes folgen'],zoomIn:['放大','Zoom in
 next:['下一站','Next stop','Weiter'],prev:['上一站','Previous stop','Zurück'],all:['足迹','Journey','Stationen'],
 close:['关闭','Close','Schließen'],view:['画风','Look','Stil'],px:['像素','Pixel','Pixel'],iso:['立体','3D','3D'],
 lab:['试试图像重建','Reconstruct an image','Bild rekonstruieren'],info:['操作指南','Controls','Steuerung'],
-infoText:['点站名，贝叶斯会沿桥跑过去。也可以点草地，或用方向键和 WASD 自己走。走近发光的星星，就能点亮这段经历。点贝叶斯，看看他的反应。','Pick a label to travel by bridge. Click on grass or use the arrow keys or WASD to walk. Approach a star to discover a chapter. Tap Bayes to say hello.','Wähle eine Station, um über die Brücken dorthin zu laufen. Klicke auf die Wiese oder nutze Pfeiltasten oder WASD. Sammle die Sterne und tippe Bayes an, um ihn zu begrüßen.'],
+infoText:['点站名，贝叶斯会沿桥跑过去。也可以点草地，或用方向键和 WASD 自己走。走近发光的星星，就能点亮这段经历。点小机器人看五种反应，点贝叶斯打个招呼。','Pick a station to follow the bridge. Click the grass or use the arrow keys or WASD to walk. Approach a star to discover a chapter. Tap the robot for five reactions, or Bayes to say hello.','Wähle eine Station und folge der Brücke. Klicke auf die Wiese oder nutze Pfeiltasten oder WASD. Sammle die Sterne. Tippe den Roboter für fünf Reaktionen oder Bayes zum Begrüßen an.'],
 bio:['我从统计学出发，研究过怎样从有限的观测中还原温度、图像和无线信道。现在，我在影石做嵌入式感知算法。','I started in statistics and studied how to recover temperatures, images and wireless channels from limited observations. Today I work on embedded perception algorithms at Insta360.','Von der Statistik kam ich zur Rekonstruktion von Temperaturen, Bildern und Funkkanälen aus wenigen Messungen. Heute entwickle ich bei Insta360 Wahrnehmungsalgorithmen für eingebettete Systeme.'],
 skills:['技术','Skills','Kenntnisse'],edu:['教育与工作','Education & work','Studium & Beruf'],
 techStack:['技术栈','Tech stack','Technologien'],
@@ -26,7 +26,7 @@ finished:['是贝叶斯！','It’s Bayes!','Das ist Bayes!'],
 ftNote:['傅里叶低通重建演示。拖动滑杆，逐步保留更高频的细节。','A Fourier low-pass demo. Move the slider to retain higher frequencies and recover detail.','Eine Fourier-Tiefpassdemo. Bewege den Regler, um höhere Frequenzen und mehr Details zu erhalten.'],
 read:['阅读经历','Read chapter','Kapitel lesen'],island:['晨月与贝叶斯的旅程','Chenyue & Bayes','Chenyue & Bayes'],
 go:['前往这里','Go here','Hierhin'],back:['回到小岛','Back to the islands','Zu den Inseln'],
-move:['移动旅行者','Move traveller','Figur bewegen'],hop:['和贝叶斯打招呼','Say hi to Bayes','Bayes begrüßen'],motion:['减少动态','Reduce motion','Weniger Bewegung'],
+move:['移动小机器人','Move the robot','Roboter bewegen'],hop:['和贝叶斯打招呼','Say hi to Bayes','Bayes begrüßen'],motion:['减少动态','Reduce motion','Weniger Bewegung'],
 nosupport:['当前浏览器无法显示 3D，可以直接浏览这段旅程。','3D is unavailable. Explore the journey below.','3D ist nicht verfügbar. Hier sind alle Stationen.']
 }
 export const locations=[
@@ -36,13 +36,13 @@ project:["红外温度重构与图像融合","Infrared temperature reconstructio
 points:[["作为**课题负责人**，提出贝叶斯温度重构算法 **IIRM-JMAP**。","Led the project and developed **IIRM-JMAP** for Bayesian temperature reconstruction.","Als **Projektleiterin** entwickelte ich **IIRM-JMAP** zur bayesschen Temperaturrekonstruktion."],["黑体实验平均误差 **0.053 ℃**，获**中南大学优秀毕业论文**。","Mean error of **0.053 °C** in blackbody tests. Received the university’s **Outstanding Thesis Award**.","Mittlerer Fehler im Schwarzkörperexperiment **0,053 °C**. Die Universität zeichnete meine **Bachelorarbeit** aus."]],
 tags:'R · Python · Bayesian Inference',tagLabel:['方法与工具','Methods & tools','Methoden & Tools']},
 {date:'2023.09 – 2026.06',projectPeriod:'2023.09 – 2024.02',year:'2023',pos:[0,0],label:['浙江大学','ZJU','ZJU'],
-title:['浙江大学 · 电子信息硕士','Zhejiang University · Master’s studies','Universität Zhejiang · Masterstudium'],
+title:['浙江大学 · 电子信息硕士（人工智能方向）','Zhejiang University · Master’s in Electronic Information (AI track)','Universität Zhejiang · Master in Elektronischer Information (Schwerpunkt KI)'],
 project:["单曝光压缩成像","Snapshot compressive imaging","Bildrekonstruktion aus einer Einzelaufnahme"],
 points:[["在**先验信息有限**的条件下，用**变分贝叶斯方法**从一次压缩曝光中重建医学图像。","Used **variational Bayes** to reconstruct medical images from one compressed exposure with **limited prior information**.","Mit **Variationsbayes-Verfahren** rekonstruierte ich medizinische Bilder aus einer komprimierten Einzelaufnahme bei **wenig Vorwissen**."]],
 tags:'Variational Bayes · SCI',tagLabel:['研究方法与发表','Method & publication','Methode & Publikation']},
 {date:'2024.03 – 2024.10',year:'2024',pos:[-13,-5.65],label:['慕尼黑工业大学','TUM','TUM'],
 title:['慕尼黑工业大学 · CIT 学院硕士交换','Technical University of Munich · CIT exchange','Technische Universität München · Austausch an der CIT'],
-project:["神经解码与认知研讨课","Neural decoding and cognition seminar","Seminar zu neuronaler Dekodierung und Kognition"],
+project:["神经解码与认知研讨会","Neural decoding and cognition seminar","Seminar zu neuronaler Dekodierung und Kognition"],
 points:[["浙大硕士期间赴 **TUM School of Computation, Information and Technology (CIT)** 交换。","Exchange at the **TUM School of Computation, Information and Technology (CIT)** during my master’s at Zhejiang University.","Austausch an der **TUM School of Computation, Information and Technology (CIT)** während meines Masterstudiums in Zhejiang."],["研讨**机器学习**如何辅助诊断神经退行性疾病。","Explored **machine learning** for diagnosing neurodegenerative diseases.","Seminar über **maschinelles Lernen** zur Diagnose neurodegenerativer Erkrankungen."]],
 tags:'Machine Learning · Neural Decoding',tagLabel:['研究主题','Research topics','Forschungsthemen']},
 {date:'2024.10 – 2025.04',year:'2024',returnTo:1,label:['回到浙大','Back to ZJU','Zurück zur ZJU'],
@@ -67,7 +67,7 @@ points:[
 ["**模型推理与部署**　迁移统一推理接口；推进 OrinX 上的模型转换、量化、精度评估与部署。","**Inference and deployment** · Migrated a shared inference API; advancing model conversion, quantization, evaluation and deployment on NVIDIA OrinX.","**Inferenz und Deployment** · Gemeinsame Inferenz-API migriert; Modellkonvertierung, Quantisierung, Bewertung und Deployment auf OrinX."],
 ["**GPU 算子优化**　CUDA 算子与整帧前处理：**74–96 μs**（CPU **0.58–1.20 ms**，**6.6–15.7×**）；输出逐字节一致。","**GPU kernel optimization** · CUDA kernels and full-frame preprocessing: **74–96 μs** vs **0.58–1.20 ms** CPU (**6.6–15.7×**); bit-exact outputs.","**GPU-Kernel-Optimierung** · CUDA-Kernels und Vorverarbeitung: **74–96 μs** statt **0,58–1,20 ms** auf der CPU (**6,6–15,7×**); Ausgaben bitgenau."],
 ["**实机集成验证**　实机集成与验证；跨模块定位并闭环实飞问题。","**On-device integration** · Hardware integration and validation; flight issues traced across modules.","**Integration auf realer Hardware** · Integration und Validierung am Gerät; Flugprobleme über Module hinweg eingegrenzt."]],
-independent:[
+relatedWork:[
 ["**AI Infra**　参与 RL 训练与部署基础建设：环境、任务入口、版本管理、训练加速与评测。","**AI infrastructure** · RL training stack: environments, job launch, versioning, acceleration and evaluation.","**KI-Infrastruktur** · RL-Trainingsstack: Umgebungen, Jobstart, Versionierung, Beschleunigung und Evaluierung."],
 ["**仿真与图像处理**　维护 Ubuntu / Windows + WSL 跨平台仿真；适配 GPU 投影与拼接渲染。","**Simulation and imaging** · Cross-platform simulation; GPU image projection and stitching.","**Simulation und Bildverarbeitung** · Plattformübergreifende Simulation; GPU-Bildprojektion und Stitching."]],
 tags:'C++ · Linux · ONNX · TensorRT · CUDA · MNN',tagLabel:['技术栈','Tech stack','Technologien']}]
@@ -95,11 +95,11 @@ Object.assign(tr,{
  more:['继续散步','Keep walking','Weitergehen'],
  caption:['统计学 · 反问题 · 嵌入式感知','Statistics · Inverse problems · Embedded perception','Statistik · Inverse Probleme · Embedded Perception'],
  cvhead:['影石 Insta360 · 嵌入式感知','Embedded perception · Insta360','Embedded Perception · Insta360'],
- quickuni:['浙江大学硕士 · 人工智能','Zhejiang University · MSc, AI track','Universität Zhejiang · Master, KI'],
+ quickuni:['浙江大学 · 电子信息硕士（人工智能方向）','Zhejiang University · Master’s in Electronic Information (AI track)','Universität Zhejiang · Master in Elektronischer Information (Schwerpunkt KI)'],
  onRoute:['跟上贝叶斯，点下方按钮可直接阅读','Follow Bayes, or tap below to read now','Folge Bayes oder tippe unten zum Lesen'],
  finishedTour:['星星集齐啦！','All stars collected!','Alle Sterne gesammelt!'],
- mainwork:['研究过反问题，现在做无人机感知','Studied inverse problems. Now building drone perception.','Forschung zu inversen Problemen, heute Drohnenwahrnehmung.'],
- independentWork:['独立工作方向','Independent workstreams','Weitere Arbeitsfelder'],
+ mainwork:['读研时研究贝叶斯温度重建与医学图像重建，现在在影石做无人机端侧感知。','During my master’s, I worked on Bayesian temperature and medical image reconstruction. Now I work on embedded drone perception at Insta360.','Im Masterstudium arbeitete ich an bayesscher Temperatur- und medizinischer Bildrekonstruktion. Heute arbeite ich bei Insta360 an eingebetteter Drohnenwahrnehmung.'],
+ relatedWorkLabel:['其他工作内容','Other work','Weitere Arbeitsbereiche'],
  projectPeriod:['项目周期','Project period','Projektzeitraum'],
  nameShort:['唐晨月','Chenyue Tang','Chenyue Tang']
 })

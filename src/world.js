@@ -530,33 +530,50 @@ export function makeWorld(canvas){
  return [v.x,v.z]
  }
  const turn=(g,a,f)=>{g.rotation.y+=Math.atan2(Math.sin(a-g.rotation.y),Math.cos(a-g.rotation.y))*f}
- function draw(t,dt,p,d,seen,joy,still,scale){
+ function draw(t,dt,p,d,seen,joy,still,scale,robotAction=-1,reaction=0){
  u.value=t
  if(nighttime.value){lanterns.face(cam);pool.position.set(p.x+.65,2.7,p.z+1.65)}
  const walk=p.speed,run=d.speed,phase=p.phase,step=d.phase
- player.position.set(p.x,.13,p.z);player.scale.setScalar(scale)
+ const celebrating=robotAction===4?reaction:0
+ player.position.set(p.x,.13+celebrating*(still ? .14 : .1+.12*Math.max(0,Math.sin(t*9))),p.z);player.scale.setScalar(scale)
  dog.position.set(d.x,.13+joy*.84,d.z);dog.scale.setScalar(scale*1.05)
  for(const [i,m] of [player,dog].entries()){
  shadows[i].position.set(m.position.x,.138,m.position.z);shadows[i].scale.setScalar(scale)
  }
  const idlePortrait=tilt>1&&span>20&&walk<.04&&run<.04
- turn(player,idlePortrait?tilt-.1:p.angle,still||!dt?1:Math.min(dt*13,1))
+ const turnDance=celebrating*(still?0:Math.sin(t*8)*.34)
+ turn(player,(idlePortrait?tilt-.1:p.angle)+turnDance,still||!dt?1:Math.min(dt*13,1))
  turn(dog,idlePortrait?tilt-.27:d.angle,still||!dt?1:Math.min(dt*14,1))
  const blink=!still&&t%4.1<.13
+ const wink=robotAction===1?reaction:0,surprised=robotAction===2?reaction:0,curious=robotAction===3?reaction:0
  pupils.forEach((eye,i)=>{
-   eye.scale.y=blink?.014:.093-.037*walk+.02*joy
+   const normalY=blink?.014:.093-.037*walk+.02*joy
+   eye.scale.x=1+surprised*.42
+   eye.scale.y=normalY*(1-(i===0?wink:0))+.012*(i===0?wink:0)+surprised*.055
+   eye.position.x=(i?1:-1)*.174+curious*.042
    eye.rotation.z=(i?1:-1)*walk*.35
  })
  smile.forEach((dot,i)=>{
    const u=(i-5)/5
-   dot.position.y=-.19+u*u*(.072+.052*joy-.06*walk)
-   dot.position.x=u*(.136-.06*walk)
+   const baseX=u*(.136-.06*walk),baseY=-.19+u*u*(.072+.052*joy-.06*walk)
+   const angle=Math.PI*2*i/(smile.length-1),openX=Math.cos(angle)*.055,openY=-.2+Math.sin(angle)*.073
+   dot.position.x=baseX+(openX-baseX)*surprised
+   dot.position.y=baseY+(openY-baseY)*surprised
  })
  helmet.rotation.x=-.25+.018*Math.sin(t*1.7)
- body.position.y=.07*Math.abs(Math.sin(phase))*walk+.017*Math.sin(t*2.9)
+ helmet.rotation.z=reaction*((robotAction===1 ? .2 : robotAction===3 ? -.23 : 0)+(surprised ? .05 : 0))
+ body.position.y=.07*Math.abs(Math.sin(phase))*walk+.017*Math.sin(t*2.9)+celebrating*(still ? .05 : .04+.05*Math.abs(Math.sin(t*9)))
  for(let i=0;i<2;i++){
  legs[i].rotation.x=Math.sin(phase+i*pi)*walk*.72
  arms[i].rotation.x=-Math.sin(phase+i*pi)*walk*.66
+ const side=i?1:-1
+ let armPose=side*.12
+ if(robotAction===0&&i===1)armPose=1.62+reaction*(still?0:Math.sin(t*14)*.22)
+ if(robotAction===1&&i===1)armPose+=reaction*.82
+ if(robotAction===2)armPose=side*(.9*reaction)
+ if(robotAction===3&&i===0)armPose+=reaction*.98
+ if(robotAction===4)armPose=side*(1.62*reaction)
+ arms[i].rotation.z=armPose
  ears[i].rotation.z=(i?1:-1)*(.25+.09*Math.sin(t*3)+run*.23*Math.cos(step)+joy*.33)
  eyes[i].scale.y=!still&&t%3.8<.128?.105:1
  }
