@@ -133,7 +133,7 @@ function updateSky(){
  const now=new Date()
  night=preference==='auto'?nightHours(now):preference==='night'
  document.documentElement.classList.toggle('night',night)
- document.querySelector('meta[name=theme-color]').content=night?'#111c44':'#83dcd7'
+ document.querySelector('meta[name=theme-color]').content=night?'#1d2028':'#fcfcf3'
  theme.title=t(night?'day':'night')
  theme.setAttribute('aria-label',theme.title)
  theme.querySelector('i').innerHTML=icon(night?'sun':'moon')
@@ -210,7 +210,7 @@ function productBadge(){
 }
 function show(mode,i=0){
  screen=mode;index=i;pressed.clear();resetJoy()
- const h=txt=>'<h2>'+txt+'</h2>',para=txt=>'<p>'+txt+'</p>',tags=txt=>'<div class="tags">'+txt.split(' · ').map(piece=>'<span>'+piece+'</span>').join('')+'</div>'
+ const h=txt=>'<h2>'+txt+'</h2>',para=txt=>'<p>'+txt+'</p>',tags=(txt,label)=>'<div class="tags"><span class="tagLabel">'+label+'</span><span class="tagValues">'+txt+'</span></div>'
  const action=(type,txt)=>'<button class="action" data-act="'+type+'">'+txt+'</button>'
  const list=ids=>ids.map(j=>{
    const children=j===1?'<span class="study">'+t('subjects')+'</span>':''
@@ -219,17 +219,20 @@ function show(mode,i=0){
  const item=loc[i]
  const win=complete()&&mode==='story'?'<div class="win">✦ '+t('finishedTour')+'  ·  '+t('finalNote')+'</div>':''
  const chapterHeading=title=>'<h2 class="chapterTitle">'+title.split(' · ').map(chunk=>'<span>'+chunk+'</span>').join('<i> · </i>')+'</h2>'
- const project=()=>'<h3 class="project">'+item.project[lang]+'</h3><ul class="projectPoints">'+
-    item.points.map(row=>'<li>'+row[lang].replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')+'</li>').join('')+'</ul>'+
+ const formatPoint=row=>row[lang].replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+ const project=()=>'<h3 class="project">'+item.project[lang]+'</h3>'+(item.projectPeriod?'<div class="projectPeriod"><span>'+t('projectPeriod')+'</span> · '+item.projectPeriod+'</div>':'')+(
+    i===5?'<ol class="workRoute">'+item.points.map(row=>'<li>'+formatPoint(row)+'</li>').join('')+'</ol>':
+    '<ul class="projectPoints">'+item.points.map(row=>'<li>'+formatPoint(row)+'</li>').join('')+'</ul>')+
+    (item.independent?'<section class="workExtensions"><h4>'+t('independentWork')+'</h4>'+item.independent.map(row=>'<p>'+formatPoint(row)+'</p>').join('')+'</section>':'')+
     (item.paper?'<details class="citation"><summary>'+t('publication')+'</summary><p class="paper">'+item.paper+'</p></details>':'')
- if(mode==='profile')details.innerHTML='<div class="date">'+t('name')+'</div>'+h(t('job'))+para(t('uni'))+'<div class="sub">'+t('mainwork')+'</div>'+para(t('bio'))+tags('C++ · Linux · ONNX · TensorRT · CUDA · MNN · Python · PyTorch · R')+list([5,1])+'<h3>'+t('publication')+'</h3>'+para('<a style="color:inherit" href="https://doi.org/10.12142/ZTECOM.202501007">'+loc[3].paper+' ↗</a>')+para('<a style="color:inherit" href="https://github.com/aprillllllllll/aprillllllllll.github.io">GitHub ↗</a>')+'<h3>'+t('honor')+'</h3>'+para(t('honors'))
+ if(mode==='profile')details.innerHTML='<div class="date">'+t('name')+'</div>'+h(t('job'))+para(t('uni'))+'<div class="sub">'+t('mainwork')+'</div>'+para(t('bio'))+tags('C++ · Linux · ONNX · TensorRT · CUDA · MNN · Python · PyTorch · R',t('techStack'))+list([5,1])+'<h3>'+t('publication')+'</h3>'+para('<a style="color:inherit" href="https://doi.org/10.12142/ZTECOM.202501007">'+loc[3].paper+' ↗</a>')+para('<a style="color:inherit" href="https://github.com/aprillllllllll/aprillllllllll.github.io">GitHub ↗</a>')+'<h3>'+t('honor')+'</h3>'+para(t('honors'))
  if(mode==='list')details.innerHTML='<div class="date">2019 — '+t('now')+'</div>'+h(t('all'))+list(places)+para(t('ongoing'))
  if(mode==='moon'){
    moonPanel(details,t)
    updateMoons(details,new Date(),lang)
  }
  if(mode==='help')details.innerHTML=h(t('info'))+para(t('infoText'))+para(t('moonHelp'))+'<label><input id="autoSky" type="checkbox" '+(preference==='auto'?'checked':'')+'>'+t('auto')+'</label>'+'<label><input type="checkbox" id="motion" '+(low?'checked':'')+'>'+t('motion')+'</label>'+action('ok',t('back'))
- if(mode==='story')details.innerHTML='<div class="date">'+date(i)+'</div>'+chapterHeading(item.title[lang])+project()+tags(item.tags)+win+(i===5?'<button class="link" data-act="fit">'+t('task')+' ↗</button>':'')+(i===1?'<button class="link" data-act="fft">'+t('lab')+' ↗</button>':'')+
+ if(mode==='story')details.innerHTML='<div class="date">'+date(i)+'</div>'+chapterHeading(item.title[lang])+project()+tags(item.tags,item.tagLabel[lang])+win+(i===5?'<button class="link" data-act="fit">'+t('task')+' ↗</button>':'')+(i===1?'<button class="link" data-act="fft">'+t('lab')+' ↗</button>':'')+
  (world?(here===i&&i!==5?action('next',t('next')+' · '+loc[i+1].label[lang]):action('travel',here===i?t('back'):t('go'))):'')+'<button class="link" data-act="list">← '+t('all')+'</button>'
  if(mode==='story'){
    if(siteOf(i)===1||i===2){
