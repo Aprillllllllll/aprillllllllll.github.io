@@ -568,11 +568,11 @@ export function makeWorld(canvas){
  arms[i].rotation.x=-Math.sin(phase+i*pi)*walk*.66
  const side=i?1:-1
  let armPose=side*.12
- if(robotAction===0&&i===1)armPose=1.62+reaction*(still?0:Math.sin(t*14)*.22)
- if(robotAction===1&&i===1)armPose+=reaction*.82
- if(robotAction===2)armPose=side*(.9*reaction)
- if(robotAction===3&&i===0)armPose+=reaction*.98
- if(robotAction===4)armPose=side*(1.62*reaction)
+ if(robotAction===0&&i===1)armPose=2.22+reaction*(still?0:Math.sin(t*14)*.18)
+ if(robotAction===1&&i===1)armPose+=reaction*1.78
+ if(robotAction===2)armPose=side*(1.35*reaction)
+ if(robotAction===3&&i===0)armPose+=reaction*1.95
+ if(robotAction===4)armPose=side*(2.22*reaction)
  arms[i].rotation.z=armPose
  ears[i].rotation.z=(i?1:-1)*(.25+.09*Math.sin(t*3)+run*.23*Math.cos(step)+joy*.33)
  eyes[i].scale.y=!still&&t%3.8<.128?.105:1
