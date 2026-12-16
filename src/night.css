@@ -1,41 +1,21 @@
+/* Lunar controls and responsive placement. Palette colors live in theme.css. */
 #moon{position:absolute;z-index:1;left:50%;top:clamp(25px,5.5vh,72px);width:clamp(94px,13.4vh,158px);aspect-ratio:1;border-radius:50%;transform:translateX(-50%);isolation:isolate}
-#moon canvas{width:100%;height:100%;position:relative;filter:drop-shadow(0 0 10px #ffda9038)}
-#moon:before{content:"";position:absolute;inset:-63%;background:radial-gradient(circle,#ffc96b45,#faad4622 29%,#ffdf8800 65%);pointer-events:none}
-#moon:after{content:"✦";position:absolute;left:104%;top:8%;font-size:18px;text-shadow:0 0 8px #ffd885;color:#ffeaad}
-#moon:hover canvas{filter:drop-shadow(0 0 14px #ebcb8baa)}
+#moon canvas{width:100%;height:100%;position:relative;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--warm) 26%,transparent))}
+#moon:before{content:"";position:absolute;inset:-63%;background:radial-gradient(circle,color-mix(in srgb,var(--warm) 28%,transparent),color-mix(in srgb,var(--warm) 12%,transparent) 29%,transparent 65%);pointer-events:none}
+#moon:after{content:"✦";position:absolute;left:104%;top:8%;font-size:18px;text-shadow:0 0 8px var(--accent);color:var(--accent)}
+#moon:hover canvas{filter:drop-shadow(0 0 14px color-mix(in srgb,var(--accent) 68%,transparent))}
 #game:not(.overview) #moon{left:calc(100% - 155px);top:100px;width:78px}
 #labels{z-index:2}
 .rail #theme{width:auto;padding:0 12px;gap:6px;font-size:14px}
-#theme svg{color:#414480}
 #theme,#skin{min-width:84px}
-.night{--ink:#f4f2ea;--cream:#1c2d52;--edge:#8195c0;--deep:#ebcb8b;color-scheme:dark}
-.night body{background:#101840}
-.night .cream,.night .label{box-shadow:0 3px 0 #0b1332,0 8px 14px #080f2f55;border:1.5px solid #8ea3cc}
-.night .pin .label:before{border-top-color:#8ea3cc}
-.night .label small,.night .row b{color:#213051}
-.night .pin.current .label,.night .pin.visiting .label,.night .langs button[aria-pressed=true]{color:#142b48}
-.night #theme svg,.night .postcard summary,.night .link,.night #details .date,.night .win{color:#ebcb8b}
-.night #tip,.night #game.overview #tip{color:#fff3d0;background:#0e1c41b8;text-shadow:0 1px 3px #080f30}
-.night #identity small,.night .study,.night #details .sub{color:#a8e3eb}
-.night #strip #go,.night #details .action{background:#ebcb8b;box-shadow:inset 0 -3px #bd8a50}
-.night dialog{background:#192747;color:#eeeff6;border-color:#8ea3cc;box-shadow:0 7px 24px #080d28}
-.night #dismiss,.night .tasks button,.night .studyTabs{background:#2e4269}
-.night .tasks button[aria-pressed=true],.night .studyTabs [aria-pressed=true]{background:#ebcb8b;color:#132747}
-.night .studyTabs button{color:#f6f6f7}
-.night #details .tags{background:#1a4b60;color:#a8f2ed}
-.night .row,.night .postcard{border-color:#536283}
-.night #details .answer{color:#e2f6ec}
-.night #details input{accent-color:#ebcb8b}
-.night button:focus-visible{outline-color:#88c0d0}
 #details input[type=checkbox]{flex:none}
 #details label{font-size:15px}
-.moonPair{display:flex;gap:9px;justify-content:space-between;border-radius:18px;padding:20px 10px;background:radial-gradient(ellipse at 65% 110%,#314879,transparent 65%),#0b1636;color:#ffefc4;text-align:center}
+.moonPair{display:flex;gap:9px;justify-content:space-between;border-radius:18px;padding:20px 10px;background:radial-gradient(ellipse at 65% 110%,#6e6f5b,transparent 65%),#343a30;color:#fcfcf3;text-align:center}
 .moonPair section{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 .moonPair strong,.moonPair b{font-size:15px;line-height:1.29}
-.moonPair canvas{display:block;width:min(135px,80%);margin:5px 0;filter:drop-shadow(0 0 15px #f9ce8e50)}
-.moonPair small{font-size:12px;color:#c7d5ea;font-variant-numeric:tabular-nums}
+.moonPair canvas{display:block;width:min(135px,80%);margin:5px 0;filter:drop-shadow(0 0 15px color-mix(in srgb,var(--soft) 32%,transparent))}
+.moonPair small{font-size:12px;color:#e3ebdd;font-variant-numeric:tabular-nums}
 #details .moonNote{font-size:13px;line-height:1.6;opacity:.85}
-@media(hover:hover){.night button.cream:hover,.night #strip button:hover,.night .row:hover{background:#354d7c;color:#fff}}
 @media(max-width:1030px) and (min-width:761px){#moon{width:80px;left:55%;top:94px}#game:not(.overview) #moon{left:calc(100% - 132px)}}
 @media(max-width:760px){
  .rail #theme,.rail #skin{width:43px;min-width:0;padding:0}
@@ -47,39 +27,19 @@
  .moonPair strong,.moonPair b{font-size:13px}
  .moonPair small{font-size:11px}
 }
-@media(max-width:760px) and (max-height:699px) and (orientation:portrait){
- #moon{width:54px;top:92px}
- #game.overview .rail #theme,#game.overview .rail #skin{width:36px}
-}
-@media(max-height:560px) and (orientation:landscape){
- #moon{width:56px;left:53%;top:58px}
- #game:not(.overview) #moon{width:54px;left:calc(100% - 104px);top:62px}
- .rail #theme span{display:none}
- .rail #theme,.rail #skin{width:41px;min-width:0}
- .rail{gap:6px}
-}
+@media(max-width:760px) and (max-height:699px) and (orientation:portrait){#moon{width:54px;top:92px}#game.overview .rail #theme,#game.overview .rail #skin{width:36px}}
+@media(max-height:560px) and (orientation:landscape){#moon{width:56px;left:53%;top:58px}#game:not(.overview) #moon{width:54px;left:calc(100% - 104px);top:62px}.rail #theme span{display:none}.rail #theme,.rail #skin{width:41px;min-width:0}.rail{gap:6px}}
 @media(max-height:410px) and (orientation:landscape){.rail{top:55px;gap:4px}.rail .cream,.rail #theme,.rail #skin{min-height:36px}}
 @media(max-width:760px) and (min-height:700px) and (orientation:portrait){#game.overview .rail #theme{width:40px}}
-.night #details .project,.night .projectPoints strong,.night #details .citation summary{color:#ebcb8b}
-.night .projectPoints li:before{background:#76d9dd}
-.night #details .products span:first-child{background:#645134;color:#ffedbf}
-.night #details .products span:last-child{background:#314466}
 @media(max-width:420px){#details .tags{gap:3px 8px;letter-spacing:-.02em}}
 @media(max-width:760px) and (min-height:700px){#game.overview #moon{top:121px;width:clamp(53px,8vh,80px)}}
 @media(min-width:761px) and (max-width:1030px){#game.overview #moon{left:58%}}
 @media(max-width:760px) and (orientation:portrait){#game.overview .rail #theme,#game.overview .rail #skin{min-width:0}}
 @media(max-height:520px) and (orientation:landscape){#game.overview #moon{width:51px;top:14px;left:51%}}
 #details h2:focus{outline:none}
-
-
 @media(prefers-reduced-motion:no-preference){
  #moon:not([hidden]) canvas{animation:lunarGlow 13s ease-in-out infinite}
- @keyframes lunarGlow{0%,80%,100%{filter:brightness(1)}88%{filter:brightness(1.16) drop-shadow(0 0 5px #fff7ce80)}}
+ @keyframes lunarGlow{0%,80%,100%{filter:brightness(1)}88%{filter:brightness(1.16) drop-shadow(0 0 5px color-mix(in srgb,var(--soft) 55%,transparent))}}
 }
 #identity strong{white-space:normal;line-height:1.3}
-@media(max-width:760px) and (orientation:portrait){
- #identity small{display:block;font-size:11px;line-height:1.22}
- #identity strong{font-size:12px}
- #profile span{display:inline;font-size:12px}
- #profile i{display:none}
-}
+@media(max-width:760px) and (orientation:portrait){#identity small{display:block;font-size:11px;line-height:1.22}#identity strong{font-size:12px}#profile span{display:inline;font-size:12px}#profile i{display:none}}

@@ -1,0 +1,127 @@
+/* Design tokens from the selected moss and mint/terracotta palettes. */
+:root{
+ --ink:#343a30;
+ --cream:#fcfcf3;
+ --accent:#82964a;
+ --deep:#68754b;
+ --edge:#777a62;
+ --surface:#f1f0e4;
+ --soft:#e2d8a7;
+ --muted:#6e6f5b;
+ --warm:#b9ab6a;
+ --sp:clamp(14px,2.1vw,32px);
+ color:var(--ink)
+}
+body{background:#a8b99e;color:var(--ink)}
+.cream,.label{background:var(--cream);border-color:var(--edge);box-shadow:0 3px 0 #737960,0 7px 12px #313d2b28}
+#identity img{background:#e2d8a7;border-color:#777a62}
+#identity small{color:#626c50}
+#theme svg{color:#68754b}
+.langs button[aria-pressed=true]{background:#6e6f5b;color:#fcfcf3}
+.label small{background:#e2d8a7;color:#343a30}
+.pin.done small{background:#a4ba5d;color:#263221}
+.pin.current .label{--cream:#fcf4cf;background:var(--cream)}
+.pin.current small{background:#e2d8a7}
+.pin.visiting .label{--cream:#a4ba5d;background:var(--cream)}
+#tip{color:#343a30;background:#fcfcf3d9;text-shadow:none}
+#strip{background:#fcfcf3e8}
+#strip #go,.action{background:#a4ba5d;color:#293322;box-shadow:inset 0 -3px #778a40}
+#strip #go:hover,.action:hover{background:#b7c979}
+#details .date,.win{color:#68754b}
+#details .project,.projectPoints strong,.link,#details .citation summary{color:#68754b}
+#details .postcard summary{color:#68754b}
+#details .paper{border-left-color:#b9ab6a}
+.projectPeriod{margin:-5px 0 11px;color:#6e6f5b;font-size:12px;line-height:1.4}
+.projectPeriod span{font-weight:700;color:#82964a}
+#details .tags{display:block;background:transparent;color:var(--muted);border-top:1px solid #dedbc9;border-radius:0;line-height:1.5;padding:10px 0 0;margin-top:13px;font-size:13px;font-weight:600}
+#details .tags .tagLabel{display:block;font-size:11px;color:var(--muted);font-weight:750;letter-spacing:.06em;text-transform:uppercase;background:none;padding:0;margin-bottom:2px}
+#details .tags .tagValues{display:block;background:none;border-radius:0;color:var(--ink);padding:0;font-size:13px;font-weight:600}
+.projectPoints li:before{background:#82964a}
+#details .sub,.study{color:#68754b}
+.studyTabs,.tasks button{background:#eeeee2}
+.studyTabs button{color:#49513f}
+.studyTabs [aria-pressed=true],.tasks button[aria-pressed=true]{background:#68754b;color:#fcfcf3}
+#details input{accent-color:#82964a}
+.row{border-color:#dedbc9}
+.row b{background:#e2d8a7;color:#343a30}
+.row.done b{background:#a4ba5d;color:#293322}
+#dismiss{color:#343a30;background:#e9e8da}
+button:focus-visible,summary:focus-visible{outline-color:#82964a}
+#notice{background:#343a30ed;color:#fcfcf3}
+.win{color:#8a554e}
+#details .products span{background:#e9e8da;color:#343a30}
+
+/* The work route is ordered; adjacent work stays a quiet, separate note. */
+#details .workRoute{counter-reset:route;list-style:none;margin:8px 0 14px;padding:0}
+.workRoute li{counter-increment:route;position:relative;padding:0 0 0 42px;margin:15px 0;line-height:1.58;font-size:15px}
+.workRoute li::before{content:"0" counter(route);position:absolute;left:0;top:1px;color:#82964a;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
+.workRoute li strong{color:#4f6338}
+.workRoute li:nth-child(3) strong{color:#a25e54}
+.workExtensions{border-top:1px solid #dedbc9;margin-top:14px;padding-top:10px}
+.workExtensions h4{margin:0 0 5px;color:#6e6f5b;font-size:12px;font-weight:750;letter-spacing:.055em}
+.workExtensions p{margin:7px 0!important;font-size:13px!important;line-height:1.55!important;color:#595e50}
+.workExtensions strong{color:#68754b}
+@media(hover:hover){button.cream:hover,.langs button:not([aria-pressed=true]):hover,#strip button:not(#go):hover,.row:hover{background:#eef0df;color:#424b35}}
+
+.night{
+ --ink:#e3ebdd;
+ --cream:#282c32;
+ --accent:#a4cabc;
+ --deep:#a4cabc;
+ --edge:#66746d;
+ --surface:#252b30;
+ --soft:#444c48;
+ --muted:#9ea6a2;
+ --warm:#b9ab6a;
+ color-scheme:dark
+}
+.night body{background:#1d2028;color:#e3ebdd}
+.night .cream,.night .label{background:#282c32;border-color:#66746d;box-shadow:0 3px 0 #171a20,0 7px 14px #080a0e70}
+.night #identity small,.night .study,.night #details .sub{color:#a4cabc}
+.night .langs button[aria-pressed=true]{background:#a4cabc;color:#1d2028}
+.night #theme svg{color:#a4cabc}
+.night .label small{background:#444c48;color:#e3ebdd}
+.night .pin.done small{background:#7f9f90;color:#17221e}
+.night .pin.current .label{--cream:#373c3d;background:var(--cream)}
+.night .pin.current small{background:#b9ab6a;color:#1d2028}
+.night .pin.visiting .label{--cream:#b36a6e;background:var(--cream)}
+.night #tip{color:#e3ebdd;background:#1d2028d9}
+.night #strip{background:#282c32e8}
+.night #strip #go,.night .action{background:#a4cabc;color:#1d2028;box-shadow:inset 0 -3px #6f9e8d}
+.night #strip #go:hover,.night .action:hover{background:#bce0d3}
+.night #details .date,.night .link,.night #details .project,.night .projectPoints strong,.night #details .citation summary{color:#a4cabc}
+.night .projectPeriod{color:#9ea6a2}
+.night .projectPeriod span{color:#b9ab6a}
+.night #details .tags{background:transparent;color:#9ea6a2;border-color:#444a48}
+.night #details .tags .tagLabel{color:var(--muted)}
+.night #details .tags .tagValues{color:var(--ink)}
+.night .projectPoints li:before{background:#b36a6e}
+.night .studyTabs,.night .tasks button{background:#34393c}
+.night .studyTabs button{color:#e3ebdd}
+.night .studyTabs [aria-pressed=true],.night .tasks button[aria-pressed=true]{background:#a4cabc;color:#1d2028}
+.night #details input{accent-color:#a4cabc}
+.night .row{border-color:#444a48}
+.night .postcard{border-color:#444a48}
+.night .row b{background:#b9ab6a;color:#1d2028}
+.night .row.done b{background:#a4cabc;color:#1d2028}
+.night #dismiss{color:#e3ebdd;background:#34393c}
+.night button:focus-visible,.night summary:focus-visible{outline-color:#a4cabc}
+.night #notice{background:#e3ebdd;color:#1d2028}
+.night .win{color:#d49a88}
+.night #details .products span{background:#34393c;color:#e3ebdd}
+.night .workRoute li::before{color:#b9ab6a}
+.night .workRoute li strong,.night .workExtensions strong{color:#a4cabc}
+.night .workRoute li:nth-child(3) strong{color:#d18b7d}
+.night .workExtensions{border-color:#444a48}
+.night .workExtensions h4{color:#9ea6a2}
+.night .workExtensions p{color:#c1c9c1}
+.night #details .answer{color:#e3ebdd}
+.night .postcard summary,.night .postcard p{color:#c1c9c1}
+.night dialog{background:#252b30;color:#e3ebdd;border-color:#66746d;box-shadow:0 7px 24px #080a0e99}
+.night dialog::backdrop{background:#0d1016a8}
+.night #moon canvas{filter:drop-shadow(0 0 12px #b9ab6a45)}
+.night #moon:before{background:radial-gradient(circle,#a4cabc38,#b36a6e20 34%,#1d202800 68%)}
+.night #moon:after{color:#e3ebdd;text-shadow:0 0 8px #a4cabc}
+.night .moonPair{background:radial-gradient(ellipse at 65% 110%,#4c5952,transparent 65%),#22262d;color:#e3ebdd}
+.night .moonPair small{color:#b4beb5}
+@media(hover:hover){.night button.cream:hover,.night #strip button:hover,.night .row:hover{background:#383e40;color:#f1f2e9}}

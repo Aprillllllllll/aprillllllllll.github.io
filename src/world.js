@@ -36,8 +36,8 @@ export function makeWorld(canvas){
  const drum=(g,x,y,z,a,b,h,c,n=10)=>mesh(g,geo([a,b,h,n].join('/'),()=>new T.CylinderGeometry(a,b,h,n)),c,x,y,z)
  function bar(g,a,b,r,c,n=7){const A=new T.Vector3(...a),B=new T.Vector3(...b),m=drum(g,0,0,0,r,r,A.distanceTo(B),c,n);m.position.copy(A).lerp(B,.5);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),B.sub(A).normalize());return m}
  const ring=(g,x,y,z,r,t,c)=>mesh(g,geo(r+'r'+t,()=>new T.TorusGeometry(r,t,6,32)),c,x,y,z)
- const cream=0xffedc2,white=0xfff8ea,dark=0x294559,wood=0x905036,wheat=0xffb83c,red=0xe35438,sea=0x187495,leaf=0x368e57,shade=0x177567
- const water=mesh(scene,new T.PlaneGeometry(290,290),0x50cbd2,0,-1.22,0)
+ const cream=0xf5efd9,white=0xfcfcf3,dark=0x4c564a,wood=0x80665a,wheat=0xb9ab6a,red=0xb36a6e,sea=0x617d75,leaf=0x758b49,shade=0x596e4c
+ const water=mesh(scene,new T.PlaneGeometry(290,290),0x899b78,0,-1.22,0)
  water.rotation.x=-pi/2;water.castShadow=false
  const u={value:0},nighttime={value:0},light={value:0},view={value:new T.Vector2()},moon={value:new T.Vector2()}
  water.material=new T.ShaderMaterial({uniforms:{tm:u,nighttime,light,view,moon},vertexShader:`varying vec3 at;void main(){vec4 pt=modelMatrix*vec4(position,1.);at=pt.xyz;gl_Position=projectionMatrix*viewMatrix*pt;}`,fragmentShader:`
@@ -46,7 +46,7 @@ export function makeWorld(canvas){
  ${skyDeclarations}
  void main(){
  vec2 p=at.xz;float v=sin(p.x*.12+p.y*.15)+.4*cos(p.y*.36-p.x*.1);
- vec3 c=mix(vec3(.22,.70,.79),vec3(.49,.867,.835),.58+.245*v);
+ vec3 c=mix(vec3(.33,.39,.32),vec3(.58,.64,.47),.58+.245*v);
  vec2 q=p*vec2(.77,3.3);q.x+=sin(q.y*.21+tm*.57)*.32;q.y+=sin(p.x*.4+tm*.48)*.18;
  vec2 k=floor(q);float f=hash(k);vec2 a=abs(fract(q)-.5);
  c+=.13*max(0.,sin(f*45.+tm*.9))*step(.87,f)*(1.-smoothstep(.3,.33,a.x))*(1.-smoothstep(.10,.23,a.y));
@@ -55,8 +55,8 @@ export function makeWorld(canvas){
  gl_FragColor=vec4(c,1.0);}`})
  
  // One continuous route changes direction at the student exchange and at the radio observatory.
- const tops=[0xa5cf55,0x95d469,0x91cd70,0xb2d550,0x92d276,0xa7db6d]
- const colors=[0xe4593a,0x007e82,0x457799,0x5357ac,0xb44541,0xf89416]
+ const tops=[0xa4ba5d,0x9eae69,0x8faa69,0xb1bc70,0x93a66b,0xa4ba5d]
+ const colors=[0xb36a6e,0x708d82,0x6e6f5b,0x82964a,0xb36a6e,0xb9ab6a]
  
  function slab(g,y,r,rt,h,c,points=12,rx=1,rz=1){
  const m=drum(g,0,y,0,r,rt,h,c,points);m.rotation.y=pi/points;m.scale.set(rx,1,rz);return m
@@ -213,11 +213,11 @@ export function makeWorld(canvas){
  const g=group(staticGroup,x,0,z)
  const floor=group(g,0,0,0)
  if(id===1)floor.scale.set(1.13,1,1.13)
- slab(floor,-1.21,5.4,5.52,.07,0x64e0cd,12,1.09,1)
- slab(floor,-1.16,5.07,5.2,.09,0xc4f6da,12,1.1,1)
- slab(floor,-1.07,4.8,5,.28,0xffdfa0,12,1.1,1)
- slab(floor,-.81,4.49,4.81,.53,0xe6a563,12,1.1,1)
- slab(floor,-.46,4.43,4.55,.32,0xbd794f,12,1.1,1)
+ slab(floor,-1.21,5.4,5.52,.07,0x6e6f5b,12,1.09,1)
+ slab(floor,-1.16,5.07,5.2,.09,0x9a9c7d,12,1.1,1)
+ slab(floor,-1.07,4.8,5,.28,0xe2d8a7,12,1.1,1)
+ slab(floor,-.81,4.49,4.81,.53,0xb9ab6a,12,1.1,1)
+ slab(floor,-.46,4.43,4.55,.32,0x9f7569,12,1.1,1)
  slab(floor,-.19,4.55,4.48,.38,tops[id],12,1.1,1)
  for(let j=0;j<22;j++){
  const theta=tau*j/22,r=4.7+rng()*.35
@@ -362,12 +362,12 @@ export function makeWorld(canvas){
    if(nighttime.value===enabled)return
    nighttime.value=enabled
    lanterns.glows.visible=active
-   sun.color.set(active?0xb5cfff:0xfff1d3)
+   sun.color.set(active?0xc0d5c9:0xfff5dd)
    sun.intensity=active?1.27:2.04
-   dome.color.set(active?0x8ba7ff:0xfffaf2)
-   dome.groundColor.set(active?0x977abf:0xc1e4ff)
+   dome.color.set(active?0x87998f:0xfcfcf3)
+   dome.groundColor.set(active?0x705b59:0xc9d0b6)
    dome.intensity=active?1.09:1.92
-   backlight.color.set(active?0xaacbff:0xfff0d8)
+   backlight.color.set(active?0xa4cabc:0xfff0d8)
    backlight.intensity=active?1.15:.68
    pool.intensity=active?5.6:0
  }

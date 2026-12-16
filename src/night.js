@@ -18,7 +18,7 @@ export const skyDeclarations=`
      star+=.58*pow(max(0.,1.-min(v.x,v.y)/1.09),2.)*max(0.,1.-max(v.x,v.y)/(3.9+3.*a));
      star+=.21*exp(-length(d)*.31);
    }
-   return mix(vec3(.46,.72,1.),vec3(1.,.89,.65),a)*star*twinkle;
+   return mix(vec3(.64,.79,.73),vec3(.91,.91,.80),a)*star*twinkle;
  }
 `
 export const oceanAtNight=`
@@ -28,18 +28,18 @@ export const oceanAtNight=`
    float sky=smoothstep(.42,1.,uv.y);
    float curl=.5+.5*sin(uv.x*11.+1.3*sin(uv.y*4.)+.07*tm);
    float band=exp(-pow(abs(uv.y-.69-uv.x*.22-.066*curl)*7.,2.));
-   vec3 ocean=mix(vec3(.045,.105,.275),vec3(.076,.29,.445),.18+.54*v+.25*sin(p.y*.22));
-   c=mix(ocean,vec3(.04,.056,.174),sky);
-   c+=vec3(.155,.09,.225)*band*(.52+.48*curl);
-   c+=vec3(.02,.125,.16)*exp(-length((uv-vec2(.16,.68))*vec2(3.5,5.)));
+   vec3 ocean=mix(vec3(.055,.071,.075),vec3(.17,.26,.24),.18+.54*v+.25*sin(p.y*.22));
+   c=mix(ocean,vec3(.075,.083,.10),sky);
+   c+=vec3(.25,.12,.13)*band*(.52+.48*curl);
+   c+=vec3(.04,.12,.10)*exp(-length((uv-vec2(.16,.68))*vec2(3.5,5.)));
    float shimmer=sin(f*43.+tm*.75)*.5+.5;
    float ripples=step(.74,f)*(1.-smoothstep(.32,.46,a.x))*(1.-smoothstep(.04,.19,a.y));
-   c+=vec3(.14,.27,.36)*ripples*(.25+.65*shimmer)*(1.-sky);
+   c+=vec3(.19,.31,.27)*ripples*(.25+.65*shimmer)*(1.-sky);
    vec2 delta=pixel-vec2(moon.x,view.y-moon.y);
    float mg=exp(-length(delta)/max(78.,view.y*.154));
-   c+=vec3(.31,.197,.096)*mg*(.33+light*.85);
+   c+=vec3(.38,.32,.18)*mg*(.33+light*.85);
    float reflection=exp(-abs(delta.x+7.*sin(p.y*1.8+tm))/(17.+.12*abs(delta.y)));
-   c+=vec3(1.,.78,.45)*smoothstep(0.,80.,-delta.y)*reflection*exp(-abs(delta.y)/400.)*ripples*(.26+.63*shimmer)*(.25+.75*light);
+   c+=vec3(.89,.84,.64)*smoothstep(0.,80.,-delta.y)*reflection*exp(-abs(delta.y)/400.)*ripples*(.26+.63*shimmer)*(.25+.75*light);
    c+=stars(pixel,49.,7.)*(.5+.5*sky);
    c+=stars(pixel,24.,37.)*(.055+.32*sky+.25*band);
    c+=stars(pixel,13.,68.)*.30*band;
@@ -52,7 +52,7 @@ export function makeLanterns(scene,bulbs){
  scene.add(glows)
  const image=document.createElement('canvas');image.width=image.height=96
  const c=image.getContext('2d'),fill=c.createRadialGradient(48,48,0,48,48,48)
- for(const [p,a] of [[0,.82],[.12,.56],[.24,.29],[.48,.09],[1,0]])fill.addColorStop(p,'rgba(255,177,65,'+a+')')
+ for(const [p,a] of [[0,.72],[.12,.49],[.24,.25],[.48,.08],[1,0]])fill.addColorStop(p,'rgba(204,126,113,'+a+')')
  c.fillStyle=fill;c.fillRect(0,0,96,96)
  const tex=new T.CanvasTexture(image)
  const dummy=new T.Object3D()

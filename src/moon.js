@@ -26,15 +26,15 @@ export function drawMoon(canvas,phase){
  ctx.scale(r,r)
  ctx.beginPath();ctx.arc(0,0,1,0,Math.PI*2);ctx.clip()
  const dark=ctx.createRadialGradient(-.3,-.18,.12,.05,0,1.25)
- dark.addColorStop(0,'#222f5c');dark.addColorStop(1,'#475284')
+ dark.addColorStop(0,'#22272c');dark.addColorStop(1,'#444c48')
  ctx.fillStyle=dark;ctx.fillRect(-1,-1,2,2)
  const craters=[[-.51,-.41,.148],[-.22,-.64,.072],[.34,-.66,.139],[.66,-.34,.057],[.67,.11,.117],[-.66,.27,.075],[-.45,.49,.121],[.34,.56,.172],[.08,.33,.053],[.42,.21,.055],[-.68,-.06,.044],[-.39,.09,.18],[.14,-.17,.06],[.03,.79,.037]]
  function texture(alpha){
    for(const [x,y,s] of craters){
      ctx.beginPath();ctx.arc(x,y,s,0,Math.PI*2)
-     ctx.fillStyle='rgba(109,67,48,'+alpha+')';ctx.fill()
+     ctx.fillStyle='rgba(110,99,68,'+alpha+')';ctx.fill()
      ctx.beginPath();ctx.arc(x,y+.009,s,.13,2.28)
-     ctx.strokeStyle='rgba(255,248,197,'+alpha+')';ctx.lineWidth=.012;ctx.stroke()
+     ctx.strokeStyle='rgba(227,235,221,'+alpha+')';ctx.lineWidth=.012;ctx.stroke()
    }
  }
  texture(.12)
@@ -49,12 +49,12 @@ export function drawMoon(canvas,phase){
  else ctx.ellipse(0,0,Math.abs(k),1,0,Math.PI/2,k>0?-Math.PI/2:Math.PI*1.5,k>0)
  ctx.closePath();ctx.clip()
  const gold=ctx.createRadialGradient(.33,-.4,.1,.05,-.14,1.14)
- gold.addColorStop(0,'#fffef1');gold.addColorStop(.64,'#fff2bf');gold.addColorStop(.91,'#ffdf91');gold.addColorStop(1,'#ffc06f')
+ gold.addColorStop(0,'#fcfcf3');gold.addColorStop(.64,'#e3ebdd');gold.addColorStop(.91,'#d9d2a8');gold.addColorStop(1,'#b9ab6a')
  ctx.fillStyle=gold;ctx.fillRect(-1,-1,2,2)
  ctx.scale(side,1);ctx.rotate(-.18*side)
  texture(.115)
  ctx.restore()
- ctx.strokeStyle='rgba(252,230,171,.28)';ctx.lineWidth=.018
+ ctx.strokeStyle='rgba(227,235,221,.28)';ctx.lineWidth=.018
  ctx.beginPath();ctx.arc(0,0,.992,0,Math.PI*2);ctx.stroke()
  ctx.restore()
 }
