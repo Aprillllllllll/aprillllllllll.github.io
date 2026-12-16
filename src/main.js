@@ -351,8 +351,10 @@ stick.onlostpointercapture=resetJoy;stick.onpointercancel=resetJoy
 canvas.onpointerup=e=>{
  if(!world)return
  const pt=[e.clientX,e.clientY]
- if(dist(world.project(d.x,d.z,follow?1.04:1.3),pt)<(follow?40:23)){petTime=uiTime;flash('♥  '+t('hero')+' · '+(here===-1?t('fun'):guide[here][lang]));return}
- if(dist(world.project(p.x,p.z,1.9),pt)<Math.max(follow?38:22,W/Math.max(frameSpan,1)*.82)){robotAction=(robotAction+1)%5;robotReactAt=uiTime;dirty=true;clearTimeout(robotResetTimer);if(low)robotResetTimer=setTimeout(()=>{robotAction=-1;robotReactAt=-Infinity;dirty=true},1550);return}
+ const dogDistance=dist(world.project(d.x,d.z,follow?1.04:1.3),pt),robotDistance=dist(world.project(p.x,p.z,1.9),pt)
+ const dogRadius=follow?40:23,robotRadius=Math.max(follow?38:22,W/Math.max(frameSpan,1)*.82)
+ if(robotDistance<robotRadius&&robotDistance<dogDistance){robotAction=(robotAction+1)%5;robotReactAt=uiTime;dirty=true;clearTimeout(robotResetTimer);if(low)robotResetTimer=setTimeout(()=>{robotAction=-1;robotReactAt=-Infinity;dirty=true},1550);return}
+ if(dogDistance<dogRadius){petTime=uiTime;flash('♥  '+t('hero')+' · '+(here===-1?t('fun'):guide[here][lang]));return}
  const dish=world.project(2.14,-.06,1.15)
  if(dist(dish,pt)<Math.max(15,W/frameSpan*1.08)){
    if(here===1||here===3){here=3;stop();refresh();show('story',3)}
