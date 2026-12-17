@@ -12,7 +12,7 @@
  --sp:clamp(14px,2.1vw,32px);
  color:var(--ink)
 }
-body{background:linear-gradient(160deg,#c0dacf 0%,#78b8c2 52%,#367c99 100%);color:var(--ink)}
+body{background:linear-gradient(160deg,#6bc6d2 0%,#368ab4 48%,#1b4878 100%);color:var(--ink)}
 .cream,.label{background:var(--cream);border-color:var(--edge);box-shadow:0 3px 0 #737960,0 7px 12px #313d2b28}
 #identity img{background:#e2d8a7;border-color:#777a62}
 #identity small{color:#626c50}
@@ -37,7 +37,7 @@ body{background:linear-gradient(160deg,#c0dacf 0%,#78b8c2 52%,#367c99 100%);colo
 #details .tags .tagLabel{display:block;font-size:11px;color:var(--muted);font-weight:750;letter-spacing:.06em;text-transform:uppercase;background:none;padding:0;margin-bottom:2px}
 #details .tags .tagValues{display:block;background:none;border-radius:0;color:var(--ink);padding:0;font-size:13px;font-weight:600}
 .projectPoints li:before{background:#82964a}
-#details .sub,.study{color:#68754b}
+.study{color:#68754b}
 .studyTabs,.tasks button{background:#eeeee2}
 .studyTabs button{color:#49513f}
 .studyTabs [aria-pressed=true],.tasks button[aria-pressed=true]{background:#68754b;color:#fcfcf3}
@@ -49,7 +49,7 @@ body{background:linear-gradient(160deg,#c0dacf 0%,#78b8c2 52%,#367c99 100%);colo
 button:focus-visible,summary:focus-visible{outline-color:#82964a}
 #notice{background:#343a30ed;color:#fcfcf3}
 .win{color:#8a554e}
-#details .products span{background:#e9e8da;color:#343a30}
+#details .products .antigravityBadge{background:#f2f1e4;color:#334539;border-color:#c4c1a9}
 
 /* The work route is ordered; adjacent work stays a quiet, separate note. */
 #details .workRoute{counter-reset:route;list-style:none;margin:8px 0 14px;padding:0}
@@ -77,7 +77,7 @@ button:focus-visible,summary:focus-visible{outline-color:#82964a}
 }
 .night body{background:#1d2028;color:#e3ebdd}
 .night .cream,.night .label{background:#282c32;border-color:#66746d;box-shadow:0 3px 0 #171a20,0 7px 14px #080a0e70}
-.night #identity small,.night .study,.night #details .sub{color:#a4cabc}
+.night #identity small,.night .study{color:#a4cabc}
 .night .langs button[aria-pressed=true]{background:#a4cabc;color:#1d2028}
 .night #theme svg{color:#a4cabc}
 .night .label small{background:#444c48;color:#e3ebdd}
@@ -108,7 +108,7 @@ button:focus-visible,summary:focus-visible{outline-color:#82964a}
 .night button:focus-visible,.night summary:focus-visible{outline-color:#a4cabc}
 .night #notice{background:#e3ebdd;color:#1d2028}
 .night .win{color:#d49a88}
-.night #details .products span{background:#34393c;color:#e3ebdd}
+.night #details .products .antigravityBadge{background:#34393c;color:#e3ebdd;border-color:#66746d}
 .night .workRoute li::before{color:#b9ab6a}
 .night .workRoute li strong,.night .workExtensions strong{color:#a4cabc}
 .night .workRoute li:nth-child(3) strong{color:#d18b7d}
@@ -125,3 +125,24 @@ button:focus-visible,summary:focus-visible{outline-color:#82964a}
 .night .moonPair{background:radial-gradient(ellipse at 65% 110%,#4c5952,transparent 65%),#22262d;color:#e3ebdd}
 .night .moonPair small{color:#b4beb5}
 @media(hover:hover){.night button.cream:hover,.night #strip button:hover,.night .row:hover{background:#383e40;color:#f1f2e9}}
+
+dialog.has-results{width:min(760px,94vw)}
+.resultSet{margin:16px 0 4px}
+#details .resultHeading{margin:0 0 8px;color:#6e6f5b;font-size:13px;font-weight:750;letter-spacing:.04em}
+.resultGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.resultCard{min-width:0;padding:12px;border:1px solid #dedbc9;border-radius:13px;background:#f6f5e9}
+.resultKind{display:inline-flex;padding:3px 8px;border-radius:999px;background:#e7ebd6;color:#68754b;font-size:11px;font-weight:750;line-height:1.4}
+.resultCard h5{margin:8px 0 6px;color:#343a30;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+#details .resultMeta{margin:5px 0;color:var(--muted);font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+.resultMeta b{color:#68754b;font-size:12px;margin-right:3px}
+.resultLink{display:inline-block;margin-top:3px;color:#68754b;font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.resultLink:focus-visible{outline:2px solid #82964a;outline-offset:3px}
+.night .resultCard{background:#2b3233;border-color:#48504b}
+.night #details .resultHeading{color:#9ea6a2}
+.night .resultKind{background:#3b423d;color:#b9cfac}
+.night .resultCard h5{color:#e3ebdd}
+.night #details .resultMeta{color:#bfcac6}
+.night .resultMeta b,.night .resultLink{color:#a4cabc}
+.night #details .products .antigravityBadge{background:#34393c;color:#e3ebdd;border-color:#66746d}
+.night #details .products svg{background:#f3f1e5;color:#273c39}
+@media(max-width:560px){.resultGrid{grid-template-columns:1fr}.resultCard{padding:11px}}

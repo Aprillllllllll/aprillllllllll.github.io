@@ -40,20 +40,52 @@ export function makeWorld(canvas){
  const water=mesh(scene,new T.PlaneGeometry(290,290),0x899b78,0,-1.22,0)
  water.rotation.x=-pi/2;water.castShadow=false
  const u={value:0},nighttime={value:0},light={value:0},view={value:new T.Vector2()},moon={value:new T.Vector2()}
- water.material=new T.ShaderMaterial({uniforms:{tm:u,nighttime,light,view,moon},vertexShader:`varying vec3 at;void main(){vec4 pt=modelMatrix*vec4(position,1.);at=pt.xyz;gl_Position=projectionMatrix*viewMatrix*pt;}`,fragmentShader:`
+ // Water and island geometry use the same shoreline dimensions.
+ const islandScale=id=>id===1?1.13:1
+ const coast=places.map(id=>new T.Vector3(...locations[id].pos,5.4*islandScale(id)))
+ water.material=new T.ShaderMaterial({uniforms:{coast:{value:coast},tm:u,nighttime,light,view,moon},vertexShader:`varying vec3 at;void main(){vec4 pt=modelMatrix*vec4(position,1.);at=pt.xyz;gl_Position=projectionMatrix*viewMatrix*pt;}`,fragmentShader:`
  varying vec3 at;uniform float tm;
  float hash(vec2 p){return fract(sin(dot(p,vec2(31.34,75.17)))*4671.54);}
  ${skyDeclarations}
+ uniform vec3 coast[${coast.length}];
+ vec3 daylight(vec2 p){
+   float shore=1000.;
+   for(int i=0;i<${coast.length};i++){
+     vec2 offset=(p-coast[i].xy)/vec2(1.09,1.);
+     float distanceToIsland=length(offset)-coast[i].z;
+     // Round the meeting point of two wave fronts in narrow channels.
+     float overlap=max(1.4-abs(shore-distanceToIsland),0.);
+     shore=min(shore,distanceToIsland)-overlap*overlap/5.6;
+   }
+   // Moving swells carry the highlights. Shallow water stays by the coast.
+   float x=p.x*.88-p.y*.47;
+   float y=p.x*.47+p.y*.88;
+   float bend=sin(.54*x-.45*tm)+.46*sin(.91*x+.35*y+.34*tm);
+   float phase=1.1*y+.84*bend-.83*tm;
+   float swell=.5+.30*sin(.38*y+.65*bend-.43*tm)+.20*cos(phase);
+   float shallows=1.-smoothstep(0.,6.8,shore+.44*bend);
+   vec3 c=mix(vec3(.075,.48,.75),vec3(.22,.77,.89),swell);
+   c=mix(c,vec3(.43,.88,.87),.72*shallows);
+   // Broken arcs of foam approach the beach and dissolve at the waterline.
+   float wash=shore+.15*bend+.08*sin(3.*x-1.4*tm);
+   float foam=smoothstep(.80,.995,cos(4.7*wash+2.05*tm));
+   float fade=(1.-smoothstep(.1,2.15,shore))*smoothstep(-.24,.21,shore);
+   float patchiness=.53+.27*sin(1.4*x+.9*y-tm)+.20*cos(3.*y+.63*tm);
+   float gleam=smoothstep(.87,.998,cos(phase*2.4+.25*sin(3.*x-tm)));
+   gleam*=smoothstep(.44,.94,sin(1.75*x+.73*y-.67*tm)*.7+.3*sin(.54*x+.6*tm));
+   return mix(c,vec3(.91,1.,.99),.63*foam*fade*patchiness+.29*gleam);
+ }
  void main(){
- vec2 p=at.xz;float v=sin(p.x*.12+p.y*.15)+.4*cos(p.y*.36-p.x*.1);
- float shelf=1.-smoothstep(14.,60.,length(p));
- float glint=.5+.5*sin(p.x*.046+p.y*.031+tm*.08);
- vec3 c=mix(vec3(.17,.37,.56),vec3(.46,.70,.73),.12+.70*shelf+.045*glint+.018*v);
- vec2 q=p*vec2(.77,3.3);q.x+=sin(q.y*.21+tm*.57)*.32;q.y+=sin(p.x*.4+tm*.48)*.18;
- vec2 k=floor(q);float f=hash(k);vec2 a=abs(fract(q)-.5);
- c+=.13*max(0.,sin(f*45.+tm*.9))*step(.87,f)*(1.-smoothstep(.3,.33,a.x))*(1.-smoothstep(.10,.23,a.y));
- c+=.022*step(.55,f)*(1.-smoothstep(.1,.36,a.y));
- ${oceanAtNight}
+ vec2 p=at.xz;
+ vec3 c;
+ if(nighttime<=.5){
+   c=daylight(p);
+ }else{
+   float v=sin(p.x*.12+p.y*.15)+.4*cos(p.y*.36-p.x*.1);
+   vec2 q=p*vec2(.77,3.3);q.x+=sin(q.y*.21+tm*.57)*.32;q.y+=sin(p.x*.4+tm*.48)*.18;
+   float f=hash(floor(q));vec2 a=abs(fract(q)-.5);
+   ${oceanAtNight}
+ }
  gl_FragColor=vec4(c,1.0);}`})
  
  // One continuous route changes direction at the student exchange and at the radio observatory.
@@ -214,7 +246,7 @@ export function makeWorld(canvas){
  const [x,z]=locations[id].pos
  const g=group(staticGroup,x,0,z)
  const floor=group(g,0,0,0)
- if(id===1)floor.scale.set(1.13,1,1.13)
+ floor.scale.set(islandScale(id),1,islandScale(id))
  slab(floor,-1.21,5.4,5.52,.07,0x6e6f5b,12,1.09,1)
  slab(floor,-1.16,5.07,5.2,.09,0x9a9c7d,12,1.1,1)
  slab(floor,-1.07,4.8,5,.28,0xe2d8a7,12,1.1,1)
@@ -304,11 +336,6 @@ export function makeWorld(canvas){
  for(const [x,z] of [[-22,5.5],[22,-8],[-6.5,12.4],[6.12,-13.2],[6,0],[-6.9,-12.8],[-20,-13],[22,9.7]]){
  const g=group(staticGroup,x,-1.16,z)
  for(let k=0;k<6;k++)ball(g,rng()*2-.9,.02,rng()*1.2-.61,.35+rng()*.64,.2+rng()*.62,.36+rng()*.47,pick([0x869196,0xb6ae97,0x66797e]))
- }
- for(let i=0;i<92;i++){
- const x=rng()*51-25,z=rng()*33-16
- if(places.some(i=>Math.hypot(locations[i].pos[0]-x,locations[i].pos[1]-z)<5.9))continue
- box(staticGroup,x,-1.17,z,.32+rng()*.6,.017,.08,0xbcf8eb)
  }
  // A little red-and-white light marks the shore beyond the journey.
  const beacon=group(staticGroup,-21.93,-1.16,1.91)
@@ -454,7 +481,7 @@ export function makeWorld(canvas){
  })
  const heart=group(scene,0,0,0)
  for(let s of [-1,1])box(heart,s*.121,.07,0,.28,.464,.15,0xff3f50,.08).rotation.z=-s*.76
- // A toy-sized 360 drone and a freestanding AG sign, separate from the panoramic camera.
+ // A small Antigravity aircraft model and a freestanding AG sign.
  const [ix,iz]=locations[5].pos
  const aircraft=group(scene,ix+1.72,2.81,iz-.39),spinners=[]
  const shell=group(aircraft,0,0,0)
@@ -503,11 +530,13 @@ export function makeWorld(canvas){
  for(let k of [-1,1])bar(balloon,[k*.32,-1.89,.02],[k*.27,-1.37,0],.022,wood)
  batch(balloon);balloon.children[0].castShadow=false
  const birds=[]
- for(let i=0;i<6;i++){
+ const birdColor=0xd5e5e5
+ for(let i=0;i<4;i++){
  const h=group(scene,0,6,0),wings=[]
  for(const s of [-1,1]){
- const q=group(h,0,0,0);box(q,s*.24,0,0,.52,.071,.139,white);wings.push(q)
+ const q=group(h,0,0,0);box(q,s*.16,0,0,.36,.055,.105,birdColor);wings.push(q)
  }
+ ball(h,0,0,0,.08,.045,.12,birdColor,1)
  h.traverse(m=>{m.castShadow=false});birds.push({h,wings})
  }
  let pixel=false,span=42,tilt=0,width=0,height=0
@@ -605,7 +634,7 @@ export function makeWorld(canvas){
  birds.forEach(({h,wings},i)=>{
  const j=i%3
  h.position.set(((t*1.22+(i<3?9:36))%59)-29-j,5.2+j*.29,(i<3?-10:8)+Math.sin(t*.34)*1.2+(j===2?-1:j))
- wings.forEach((m,k)=>m.rotation.z=(k?1:-1)*(.31+Math.sin(t*5+i)*.48))
+ wings.forEach((m,k)=>m.rotation.z=(k?1:-1)*(.24+Math.sin(t*2.6+i)*.24))
  })
  renderer.render(scene,cam)
  }
