@@ -23,7 +23,7 @@ $$('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon))
 const canvas=$('#world'),panel=$('#panel'),details=$('#details'),go=$('#go')
 let lang=0,low=matchMedia('(prefers-reduced-motion: reduce)').matches
 try{const l=Number(localStorage.getItem('bayesLang'));if([0,1,2].includes(l))lang=l}catch{}
-const t=k=>tr[k][lang],date=i=>loc[i].date+(i===5?' – '+t('now'):'')
+const t=k=>tr[k][lang],date=i=>(loc[i].dateLabel?t(loc[i].dateLabel)+' · ':'')+loc[i].date+(i===5?' – '+t('now'):'')
 let world
 try{world=makeWorld(canvas)}catch(err){console.error(err)}
 const seen=new Set(),pressed=new Set()
@@ -172,6 +172,8 @@ setInterval(()=>{if(!document.hidden)updateSky()},60000)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateSky()})
 addEventListener('pageshow',updateSky)
 const responsive=()=>W<=760||matchMedia('(pointer:coarse)').matches
+// Group short bilingual terms and their punctuation on narrow screens.
+const keepTerms=text=>text.replace(/（[^）]+）[，。]?|电子信息硕士|反问题|如今在影石做|无人机端侧感知[，。]/g,'<span class="term">$&</span>')
 function refresh(){
  document.documentElement.lang=['zh-CN','en','de'][lang]
  document.title='Tangram.me · '+t('island')+' · '+t('name')
@@ -184,8 +186,8 @@ function refresh(){
  $('#camera').setAttribute('aria-label',t(follow?'map':'look'));$('#camera').title=t(follow?'map':'look')
  $('#camera i').innerHTML=icon(follow?'route':'focus')
  $('#game').classList.toggle('overview',!follow)
- $('#identity small').textContent=t('quickuni')+(W<761?'\n':'  ·  ')+'C++ / Linux / ONNX'
- $('#identity strong').textContent=t('trajectory')
+ $('#identity small').textContent=t('quickuni')+(W<761?'\n':'  ·  ')+'C++ / Linux / ONNX'
+ $('#identity strong').innerHTML=keepTerms(t('trajectory'))
  updateSky()
  $('#tip').textContent=!world?t('nosupport'):target>=0?t('onRoute'):t(responsive()?(follow?'touch':'tapLabel'):'tip')
  if(complete()&&target<0)$('#tip').textContent=t('end')
@@ -206,7 +208,7 @@ function flash(str){clearTimeout(notifyTimer);const e=$('#notice');e.textContent
 function productBadge(){
  const bar=document.createElement('div')
  bar.className='products'
- bar.innerHTML='<span>'+t('products')+'</span><span><svg viewBox="0 0 88 40" aria-label="AG" role="img"><path fill="currentColor" d="M0 40 20 0H34L50 32H66Q73 32 77 26H65L61 18H87V40H79V34Q75 40 65 40H44L27 6 14 32H34L38 40ZM41 0H67Q82 0 86 13H76Q73 8 65 8H45Z"/></svg>'+t('aircraft')+'</span>'
+ bar.innerHTML='<span class="antigravityBadge"><svg viewBox="0 0 88 40" aria-label="AG" role="img"><path fill="currentColor" d="M0 40 20 0H34L50 32H66Q73 32 77 26H65L61 18H87V40H79V34Q75 40 65 40H44L27 6 14 32H34L38 40ZM41 0H67Q82 0 86 13H76Q73 8 65 8H45Z"/></svg>'+t('aircraft')+'</span>'
  return bar
 }
 function show(mode,i=0){
@@ -218,6 +220,8 @@ function show(mode,i=0){
    return '<button data-story="'+j+'" class="row '+(seen.has(j)?'done':'')+'"><b>'+loc[j].year+'</b><span>'+loc[j].title[lang]+children+'</span><i>'+icon('right')+'</i></button>'
  }).join('')
  const item=loc[i]
+ const resultCards=record=>record.results?.length?'<section class="resultSet"><h4 class="resultHeading">'+t('resultTitle')+'</h4><div class="resultGrid">'+record.results.map(r=>'<article class="resultCard"><span class="resultKind">'+t(r.kind)+'</span><h5>'+r.title[lang]+'</h5>'+(r.meta?'<p class="resultMeta">'+t(r.meta)+'</p>':'')+(r.inventors?'<p class="resultMeta">'+t(r.inventors)+'</p>':'')+(r.granted?'<p class="resultMeta">'+t(r.granted)+'</p>':'')+(r.number?'<p class="resultMeta"><b>'+t('patentNumber')+'</b> '+r.number+'</p>':'')+(r.bulletin?'<p class="resultMeta"><b>'+t('patentAnnouncement')+'</b> '+r.bulletin+'</p>':'')+(r.href?'<a class="resultLink" href="'+r.href+'" target="_blank" rel="noopener">'+t('readPaper')+'</a>':'')+'</article>').join('')+'</div></section>':''
+ panel.classList.toggle('has-results',mode==='profile'||(mode==='story'&&Boolean(item.results?.length)))
  const win=complete()&&mode==='story'?'<div class="win">✦ '+t('finishedTour')+'  ·  '+t('finalNote')+'</div>':''
  const chapterHeading=title=>'<h2 class="chapterTitle">'+title.split(' · ').map(chunk=>'<span>'+chunk+'</span>').join('<i> · </i>')+'</h2>'
  const formatPoint=row=>row[lang].replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
@@ -225,8 +229,8 @@ function show(mode,i=0){
     i===5?'<ol class="workRoute">'+item.points.map(row=>'<li>'+formatPoint(row)+'</li>').join('')+'</ol>':
     '<ul class="projectPoints">'+item.points.map(row=>'<li>'+formatPoint(row)+'</li>').join('')+'</ul>')+
     (item.relatedWork?'<section class="workExtensions"><h4>'+t('relatedWorkLabel')+'</h4>'+item.relatedWork.map(row=>'<p>'+formatPoint(row)+'</p>').join('')+'</section>':'')+
-    (item.paper?'<details class="citation"><summary>'+t('publication')+'</summary><p class="paper">'+item.paper+'</p></details>':'')
- if(mode==='profile')details.innerHTML='<div class="date">'+t('name')+'</div>'+h(t('job'))+para(t('uni'))+'<div class="sub">'+t('mainwork')+'</div>'+para(t('bio'))+tags('C++ · Linux · ONNX · TensorRT · CUDA · MNN · Python · PyTorch · R',t('techStack'))+'<h3>'+t('edu')+'</h3>'+list([0,1,2,3,4,5])+'<h3>'+t('publication')+'</h3>'+para('<a style="color:inherit" href="https://doi.org/10.12142/ZTECOM.202501007">'+loc[3].paper+' ↗</a>')+para('<a style="color:inherit" href="https://github.com/aprillllllllll/aprillllllllll.github.io">GitHub ↗</a>')+'<h3>'+t('honor')+'</h3>'+para(t('honors'))
+    (item.results?resultCards(item):(item.paper?'<details class="citation"><summary>'+t('publication')+'</summary><p class="paper">'+item.paper+'</p></details>':''))
+ if(mode==='profile')details.innerHTML='<div class="date">'+t('name')+'</div>'+chapterHeading(loc[5].title[lang])+'<p class="degree">'+keepTerms(t('uni'))+'</p>'+para(keepTerms(t('bio')))+tags('C++ · Linux · ONNX · TensorRT · CUDA · MNN · Python · PyTorch · R',t('techStack'))+'<h3>'+t('edu')+'</h3>'+list([...places].reverse())+resultCards(loc[3])+para('<a style="color:inherit" href="https://github.com/aprillllllllll/aprillllllllll.github.io">GitHub ↗</a>')+'<h3>'+t('honor')+'</h3>'+para(t('honors'))
  if(mode==='list')details.innerHTML='<div class="date">2019 — '+t('now')+'</div>'+h(t('all'))+list(places)+para(t('ongoing'))
  if(mode==='moon'){
    moonPanel(details,t)
