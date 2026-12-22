@@ -547,10 +547,10 @@ export function makeWorld(canvas){
  renderer.setPixelRatio(px?Math.min(.53,650/w):Math.min(devicePixelRatio,1.65))
  renderer.setSize(w,h,false);canvas.classList.toggle('pixel',px)
  }
- function setCamera(x,z,size,theta,elev){
+ function setCamera(x,z,size,theta,elev,shift=0){
  span=size;tilt=theta
  const h=span*height/width
- Object.assign(cam,{left:-size/2,right:size/2,top:h/2,bottom:-h/2})
+ Object.assign(cam,{left:-size/2,right:size/2,top:h*(.5-shift),bottom:-h*(.5+shift)})
  cam.position.set(x+Math.sin(theta)*56,56*Math.tan(elev),z+Math.cos(theta)*56)
  cam.lookAt(x,0,z);cam.updateProjectionMatrix();cam.updateMatrixWorld()
  }
