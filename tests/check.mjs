@@ -54,3 +54,56 @@ test('self-contained page and both notices',()=>{
  assert.doesNotMatch(html,/<(?:script|img|link)\b[^>]*?(?:src|href)=["']https?:/i)
  for(const label of ['Volodymyr Agafonkin','three.js authors','2023.02.28','IIRM-JMAP'])assert.ok(html.includes(label),label)
 })
+
+test('CSU and Huawei copy stays localized across the profile and stories',()=>{
+ const [csu,,,,hw]=locations
+ for(let i=0;i<3;i++){
+   for(const field of [csu.subject,csu.award,hw.role])assert.ok(field[i].trim())
+   assert.match(csu.points[0][i],/IIRM-JMAP/)
+ }
+ assert.equal(csu.award[0],'中南大学优秀本科毕业论文')
+ assert.equal(hw.tags,'Python · JavaScript · IaaS')
+ assert.doesNotMatch(JSON.stringify([csu,hw]),/iBMA|0[.,]053|课题负责人/)
+})
+
+import {atPlace,events} from '../src/places.js'
+test('Rome can link independent visits without assigning them all to ZJU',()=>{
+ const sample=[...events,{id:'conference-fixture',places:['rome'],chapter:null}]
+ assert.deepEqual(atPlace('rome',sample).map(e=>e.chapter),[1,null])
+ assert.deepEqual(atPlace('changsha',sample).map(e=>e.chapter),[0])
+ assert.deepEqual(atPlace('rome').map(e=>e.id),['fieldwork'])
+})
+
+import {cities,matches} from '../src/places.js'
+test('filter visits by chapter, year, theme and country together',()=>{
+ const ids=filter=>cities.filter(p=>atPlace(p.id).some(e=>matches(p,e,filter))).map(p=>p.id).sort()
+ assert.deepEqual(ids({chapter:'1',year:'2025',country:'IT'}),['milan','rome','turin'])
+ assert.deepEqual(ids({chapter:'1',country:'CN'}),['haining','hangzhou'])
+ assert.deepEqual(ids({theme:'work',year:'2026'}),['shenzhen'])
+ assert.deepEqual(ids({year:'2024',country:'IT'}),[])
+})
+
+import {parseSpots,replayYears} from '../src/spot-import.js'
+test('repeated visits keep separate years and do not inherit school affiliation',()=>{
+ const rows=[2027,2028].map(year=>({id:'demo'+year,place:'rome',year,title:'Demo'}))
+ const {added,visits}=parseSpots(rows,cities,events)
+ assert.equal(added.length,0)
+ assert.deepEqual(replayYears(cities,[...events,...visits],{country:'IT'},matches),[2025,2027,2028])
+ assert.deepEqual(replayYears(cities,[...events,...visits],{chapter:'1',country:'IT'},matches),[2025])
+ assert.throws(()=>parseSpots([...rows,rows[0]],cities,events))
+ assert.throws(()=>parseSpots([{...rows[0],title:'<img>'}],cities,events))
+})
+
+import {peakInfo} from '../src/peaks.js'
+test('legacy peaks remain unconfirmed and retain original route names',()=>{
+ assert.equal(peakInfo({elevation:2100},0),'待确认 · 2100 m')
+ assert.equal(peakInfo({status:'wish',route:'Höhenweg'},0),'想去 · Höhenweg')
+})
+
+import {experienceRows} from '../src/places.js'
+test('one experience retains all matching locations',()=>{
+ const rows=experienceRows({theme:'field',year:'2025'})
+ assert.equal(rows.length,1)
+ assert.deepEqual(rows[0].points.map(p=>p.id),['milan','turin','rome'])
+ assert.equal(experienceRows({chapter:'1'}).length,2)
+})
