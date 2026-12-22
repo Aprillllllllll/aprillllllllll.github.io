@@ -1,7 +1,18 @@
+import shared from '../public-atlas.json'
+import {project as projectPublic} from './public-atlas.js'
+import {cities as atlasCities,events as atlasEvents} from './places.js'
+const published=projectPublic(shared,atlasCities)
+for(const p of published.places){
+ const city=atlasCities.find(c=>c.id===p.id)
+ if(city)city.star=true
+ else atlasCities.push(p)
+}
+atlasEvents.push(...published.records)
 import {phaseAt,drawMoon,nightHours,moonCopy,moonPanel,updateMoons} from './moon.js'
 import {resizeGame} from './resize.js'
 import {addPostcards} from './postcards.js'
 import {locations as loc,tr,guide,siteOf,places,lanes} from './data.js'
+import {explore} from './explore.js'
 import {makeWorld} from './world.js'
 import {startImage} from './fft.js'
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)]
@@ -216,7 +227,7 @@ function show(mode,i=0){
  const h=txt=>'<h2>'+txt+'</h2>',para=txt=>'<p>'+txt+'</p>',tags=(txt,label)=>'<div class="tags"><span class="tagLabel">'+label+'</span><span class="tagValues">'+txt+'</span></div>'
  const action=(type,txt)=>'<button class="action" data-act="'+type+'">'+txt+'</button>'
  const list=ids=>ids.map(j=>{
-   const children=j===1?'<span class="study">'+t('subjects')+'</span>':''
+   const children=j===0||j===1?'<span class="study">'+(j===0?loc[j].subject[lang]:t('subjects'))+'</span>':''
    return '<button data-story="'+j+'" class="row '+(seen.has(j)?'done':'')+'"><b>'+loc[j].year+'</b><span>'+loc[j].title[lang]+children+'</span><i>'+icon('right')+'</i></button>'
  }).join('')
  const item=loc[i]
@@ -237,7 +248,7 @@ function show(mode,i=0){
    updateMoons(details,new Date(),lang)
  }
  if(mode==='help')details.innerHTML=h(t('info'))+para(t('infoText'))+para(t('moonHelp'))+'<label><input id="autoSky" type="checkbox" '+(preference==='auto'?'checked':'')+'>'+t('auto')+'</label>'+'<label><input type="checkbox" id="motion" '+(low?'checked':'')+'>'+t('motion')+'</label>'+action('ok',t('back'))
- if(mode==='story')details.innerHTML='<div class="date">'+date(i)+'</div>'+chapterHeading(item.title[lang])+project()+tags(item.tags,item.tagLabel[lang])+win+(i===5?'<button class="link" data-act="fit">'+t('task')+' ↗</button>':'')+(i===1?'<button class="link" data-act="fft">'+t('lab')+' ↗</button>':'')+
+ if(mode==='story')details.innerHTML='<div class="date">'+date(i)+'</div>'+chapterHeading(item.title[lang])+(item.role?para(item.role[lang]):'')+project()+(item.award?para('✦ '+item.award[lang]):'')+tags(item.tags,item.tagLabel[lang])+win+(i===5?'<button class="link" data-act="fit">'+t('task')+' ↗</button>':'')+(i===1?'<button class="link" data-act="fft">'+t('lab')+' ↗</button>':'')+
  (world?(here===i&&i!==5?action('next',t('next')+' · '+loc[i+1].label[lang]):action('travel',here===i?t('back'):t('go'))):'')+'<button class="link" data-act="list">← '+t('all')+'</button>'
  if(mode==='story'){
    if(siteOf(i)===1||i===2){
@@ -257,6 +268,13 @@ function show(mode,i=0){
  if(mode==='fft'){
  details.innerHTML=h(t('lab'))+'<p id="guess"></p><canvas id="recon" width="128" height="128"></canvas>'+para(t('ftNote'))+'<div class="counter">'+t('coef')+'<output></output></div><input type="range" aria-label="'+t('coef')+'" min="1" max="64" value="4">'+action('school','← '+loc[1].label[lang])
  startImage(details,t)
+ }
+ if(mode==='field'){
+   const event=atlas.event
+   details.innerHTML='<div class="date">'+event.years+'</div>'+h(event.names[lang])+para(event.text[lang].replaceAll('&','&amp;').replaceAll('<','&lt;'))+(event.chapter==null?'':'<button class="action" data-story="'+event.chapter+'">'+loc[event.chapter].label[lang]+' ↗</button>')
+ }
+ if(atlas?.active&&atlas.event&&(mode==='field'||(mode==='story'&&atlas.event.chapter===i))){
+   details.append(atlas.links(atlas.event))
  }
  if(!panel.open)panel.showModal()
  panel.scrollTop=0
@@ -308,6 +326,7 @@ function visit(i){
  refresh()
 }
 function navigate(i){
+ atlas?.back()
  if(!world)return show('story',i)
  stop();startWalk();target=i
  if(low||dist(pos(p),path[i])<.15){
@@ -335,6 +354,7 @@ go.onclick=()=>{if(target>=0){const to=target;stop();refresh();show('story',to)}
 const arrows=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyW','KeyA','KeyS','KeyD']
 addEventListener('keydown',e=>{
  if(panel.open||e.metaKey||e.altKey||e.ctrlKey)return
+ if(atlas?.active){if(e.code==='Escape')atlas.back();return}
  if(arrows.includes(e.code)){pressed.add(e.code);e.preventDefault()}
  if(e.code==='KeyM'&&!e.repeat)toggleCamera()
  if(e.code==='Escape'&&follow)toggleCamera()
@@ -430,7 +450,26 @@ function tick(dt){
  a.phase+=Math.min(.67,moved*(a===p?2.6:3.9))
  }
 }
+let atlas,lookX=0,lookY=0,parallaxX=0,parallaxY=0
+addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse')return
+ lookX=e.clientX/W-.5
+ lookY=e.clientY/H-.5
+})
+document.addEventListener('mouseleave',()=>{lookX=lookY=0})
+try{if(world)atlas=explore($('#game'),()=>{pressed.clear();resetJoy();dirty=true},event=>show(event.text?'field':'story',event.chapter))}catch(err){console.warn(err)}
 function render(dt){
+ const portrait=W<=760&&H>W*1.22
+ const depth=atlas?.step(low,portrait)??0
+ const lift=portrait ? (night ? -.008 : .009) : .031
+ const motion=atlas&&!low&&!follow ? 1-depth : 0
+ const ease=1-Math.exp(-dt*4)
+ parallaxX+=(lookX-parallaxX)*ease
+ parallaxY+=(lookY-parallaxY)*ease
+ const bob=motion*(Math.sin(tm*.91)*3.3+parallaxY*7)/H
+ // Let the islands rise ahead of the distant horizon.
+ const rise=portrait ? depth*(1.55-.55*depth) : depth
+ const shift=atlas&&!follow ? lift+bob+rise*.83 : rise*1.3
  const small=W<760,tall=H>W*1.22,land=H<550&&W>H
  heading=tall&&!follow?1.49:follow?.35:.16
  elevation=follow?.69:tall?.94:.765
@@ -438,27 +477,31 @@ function render(dt){
  if(follow)span=Math.max(land?18:small?12.4:17.2,(land?10.6:11.8)*W/H)/zoom
  else if(tall)span=Math.max(25.4,44*W/(H-(night?255:219)))/zoom
  else span=Math.max(43.5,25.8*W/Math.max(H-(land?100:177),H*.56))/zoom
+ if(shift&&!follow)span*=portrait ? 1.085 : tall ? 1.12 : 1.075
  const toX=follow?p.x+.44:tall?(night?-.56:.38):0,toZ=follow?p.z-1.29:tall?0:land?-.87:-1.02
  const f=low||!frameSpan?1:1-Math.exp(-dt*5.9)
  cx+=(toX-cx)*f;cz+=(toZ-cz)*f
  frameSpan+=(span-frameSpan)*f;headingNow+=(heading-headingNow)*f
  world.resize(W,H,pixel)
  world.setNight(night,lunar.fraction,moonX,moonY)
- world.setCamera(cx,cz,frameSpan,headingNow,elevation)
+ world.setCamera(cx+motion*parallaxX*frameSpan*14/W,cz,frameSpan,headingNow,elevation,shift)
  const jump=low?0:Math.sin(Math.PI*Math.min(1,(uiTime-petTime)/.75))
  const scale=1+Math.max(0,Math.min(.27,(frameSpan-20)/53))
  const reaction=low?Number(robotAction>=0&&uiTime-robotReactAt<1.55):Math.max(0,1-(uiTime-robotReactAt)/1.55)
  world.draw(tm,dt,p,d,seen,jump,low,scale,robotAction,reaction)
+ try{atlas?.draw(W,H,night,depth,pixel,lang,follow,world.project,origin,low?0:tm,motion*parallaxX,siteOf(target>=0?target:here>=0?here:closest(pos(p))))}
+ catch(err){console.warn(err);atlas.remove();atlas=null;frameSpan=0;return render(0)}
  pins.forEach((el,i)=>{
  if(!el)return
  const current=here>=0&&siteOf(here)===i
  const [x,z]=origin[i]
  const pt=world.project(x,z,[5.26,4.48,5.29,4.45,4.68,5.48][i])
- const hide=follow&&!current&&(pt[0]<75||pt[0]>W-75||pt[1]<92||pt[1]>H-85||dist(pos(p),[x,z])>frameSpan*.53+1.4)
+ const hide=(depth>0)||follow&&!current&&(pt[0]<75||pt[0]>W-75||pt[1]<92||pt[1]>H-85||dist(pos(p),[x,z])>frameSpan*.53+1.4)
  if(!follow&&tall&&W<=760){
  const left=i===0||i===3||i===4
  pt[0]=W*(i===1?.5:left?.265:.735)
- pt[1]=H*.5+((x+(night?1.34:.4))/frameSpan*W*.819)-W/frameSpan*3.25
+ pt[1]=H*(.5-shift)+((x+(night?1.34:.4))/frameSpan*W*.819)-W/frameSpan*3.25
+ if(atlas&&(i===0||i===2))pt[1]=Math.max(pt[1],$('#identity').getBoundingClientRect().bottom+55)
  }
  if(!follow&&i===2&&!tall)pt[1]=Math.max(pt[1],$('#identity').getBoundingClientRect().bottom+(land?46:60))
  if(follow&&current){
@@ -483,8 +526,8 @@ function frame(now){
  const dt=Math.min(.07,(now-last)/1000)
  last=now
  if(low&&!dirty&&!plan.length&&!pressed.size&&!joy[0]&&!joy[1]&&p.speed<.01&&d.speed<.01)return
- uiTime+=dt;if(!low)tm+=dt
- if(!panel.open)tick(dt)
+ if(!atlas?.active&&!atlas?.moving){uiTime+=dt;if(!low)tm+=dt}
+ if(!panel.open&&!atlas?.active&&!atlas?.moving)tick(dt)
  render(dt);dirty=false
 }
 resize()
